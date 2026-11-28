@@ -15,7 +15,7 @@ class_name Player extends CharacterBody2D
 @onready var pause_menu: PauseMenu = %PauseMenu
 @onready var interaction_box: Area2D = $InteractionBox
 
-@export var move_speed : float = 160
+@export var move_speed : float = 180
 @export var max_fall_velocity : float = 600.0
 @export var invulnerability_time : float = 1.0
 
@@ -49,6 +49,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_debug_input( event )
 	if event.is_action_released( "jump" ):
 		velocity.y *= 0.5
+	if event.is_action_pressed("jump") and Input.is_action_pressed("down"):
+		one_way_platform_shape_cast.force_shapecast_update()
+		print("Is standing on one-way platform? ", one_way_platform_shape_cast.is_colliding())
+		if one_way_platform_shape_cast.is_colliding():
+			position.y += 6
+			return
 	change_state( current_state.handle_input( event ) )
 
 func _process( _delta: float ) -> void:
