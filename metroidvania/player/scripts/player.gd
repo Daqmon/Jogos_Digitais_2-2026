@@ -204,3 +204,7 @@ func _on_interaction_box_area_exited( area : Area2D ) -> void:
 		current_interactable = null
 		interact_hold_time = 0.0
 		hud.hide_interact_prompt()
+
+
+func _on_dash_smoke_animation_finished() -> void:
+	$DashSmoke.visible = false

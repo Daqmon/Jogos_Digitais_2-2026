@@ -3191,7 +3191,7 @@ position = Vector2(76, 330)
 
 [node name="Rival" parent="." unique_id=1016025582 instance=ExtResource("5_dm0pi")]
 z_index = 2
-position = Vector2(1085, 292)
+position = Vector2(1665, 292)
 
 [node name="Mainground" type="TileMapLayer" parent="." unique_id=1453061380]
 z_index = 1
