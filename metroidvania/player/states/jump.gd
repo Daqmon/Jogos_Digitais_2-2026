@@ -10,6 +10,9 @@ func enter() -> void:
 	player.animation_player.pause()
 	player.velocity.y = -jump_velocity
 	
+	if not Input.is_action_pressed("jump") and not Input.is_action_pressed("up"):
+		player.velocity.y *= 0.5 # Cuts the jump height in half
+	
 func exit() -> void:
 	pass
 	
@@ -18,6 +21,11 @@ func handle_input( event : InputEvent ) -> PlayerState:
 		return jump_attack
 	if event.is_action_pressed( "dash" ) and dash.can_dash():
 		return dash
+		
+	if event.is_action_released("jump") or event.is_action_released("up"):
+		if player.velocity.y < 0:
+			player.velocity.y *= 0.5
+			
 	return next_state
 	
 func process( _delta : float ) -> PlayerState:

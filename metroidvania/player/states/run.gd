@@ -13,7 +13,7 @@ func exit() -> void:
 	pass
 	
 func handle_input( _event : InputEvent ) -> PlayerState:
-	if _event.is_action_pressed( "attack" ):
+	if _event.is_action_pressed( "attack" ) and attack.can_attack():
 		return attack
 	elif _event.is_action_pressed( "jump" ):
 		return jump

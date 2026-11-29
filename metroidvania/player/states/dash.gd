@@ -6,6 +6,8 @@ class_name PlayerStateDash extends PlayerState
 @export var ghost_interval : float = 0.04
 var ghost_timer : float = 0.0
 
+var attack_buffered : bool = false
+
 var timer : float = 0.0
 var cooldown_timer : float = 0.0
 var air_dash_used : bool = false
@@ -15,6 +17,7 @@ func init() -> void:
 	pass
 
 func enter() -> void:
+	attack_buffered = false
 	timer = dash_duration
 	player.animation_player.play( "dash" )
 	previous_gravity_multiplier = player.gravity_multiplier
@@ -49,8 +52,9 @@ func exit() -> void:
 	next_state = null
 
 func handle_input( _event : InputEvent ) -> PlayerState:
-	# no attacking or jumping mid-dash
-	return next_state
+	if _event.is_action_pressed("attack"): 
+		attack_buffered = true
+	return null
 
 func process( _delta : float ) -> PlayerState:
 	return next_state
@@ -65,7 +69,10 @@ func physics_process( delta : float ) -> PlayerState:
 		ghost_timer = ghost_interval
 	
 	if timer <= 0.0:
+		if attack_buffered:
+			return attack
 		return idle if player.is_on_floor() else fall
+		
 	return null
 
 # Other states call this before switching to dash
