@@ -3,7 +3,7 @@ extends Node
 var dialogue_ui : CanvasLayer = null
 
 var current_portrait : Texture2D
-var current_lines : Array[String] = []
+var current_lines : Array[Dictionary] = []
 var current_index : int = 0
 var is_active : bool = false
 
@@ -11,20 +11,18 @@ func _ready() -> void:
 	# This tells Godot: "Even if the game pauses, keep listening for inputs!"
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
-func start_dialogue(portrait: Texture2D, lines: Array[String]) -> void:
+func start_dialogue(dialogue_data: Array[Dictionary]) -> void:
 	if is_active or dialogue_ui == null:
-		return # Prevent starting a new conversation if one is already active
+		return 
 
-	current_portrait = portrait
-	current_lines = lines
+	current_lines = dialogue_data
 	current_index = 0
 	is_active = true
-	
-	# Pause the game so enemies don't attack while the player is reading
 	get_tree().paused = true 
 	
-	# Send the first line of text to the UI
-	dialogue_ui.show_dialogue(current_portrait, current_lines[current_index])
+	# Extract the data for the first line
+	var line_data = current_lines[current_index]
+	dialogue_ui.show_dialogue(line_data["portrait"], line_data["text"])
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_active:
@@ -41,8 +39,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _advance_dialogue() -> void:
 	current_index += 1
 	if current_index < current_lines.size():
-		# Send the next line in the array to the UI
-		dialogue_ui.show_dialogue(current_portrait, current_lines[current_index])
+		# Extract the data for the next line
+		var line_data = current_lines[current_index]
+		dialogue_ui.show_dialogue(line_data["portrait"], line_data["text"])
 	else:
 		_end_dialogue()
 

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://p1vs78mqhn1b" path="res://npcs/rival/sprites/emotes/GandalfHardcore Emoji.png" id="4_befxo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xsp2"]
-size = Vector2(69, 64.25)
+size = Vector2(71, 64.25)
 
 [sub_resource type="Animation" id="Animation_befxo"]
 length = 0.001
@@ -204,7 +204,6 @@ size = Vector2(283, 129)
 [node name="Rival" type="Node2D" unique_id=1016025582]
 script = ExtResource("1_2ci7j")
 portrait = ExtResource("2_5qro4")
-dialogue_lines = Array[String](["Aperte J para atacar", "Aperte K para pular", "Aperte L para desviar"])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1786167221]
 texture = ExtResource("3_5qro4")
@@ -215,7 +214,7 @@ collision_layer = 16
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerZone" unique_id=823211427]
-position = Vector2(-34.5, -2)
+position = Vector2(-35.5, -2)
 shape = SubResource("RectangleShape2D_0xsp2")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=358173896]
@@ -231,7 +230,7 @@ position = Vector2(0, -43)
 sprite_frames = SubResource("SpriteFrames_0xsp2")
 
 [node name="EmoteZone" type="Area2D" parent="." unique_id=1972890811]
-collision_layer = 16
+collision_layer = 0
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EmoteZone" unique_id=1588560291]

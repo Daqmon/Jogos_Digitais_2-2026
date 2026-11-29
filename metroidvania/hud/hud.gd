@@ -12,6 +12,7 @@ const FLASH : Color = Color( 3.0, 3.0, 3.0 )
 @onready var fx : Control = %Fx
 @onready var game_over : Control = %GameOver
 @onready var restart_prompt : Label = %RestartPrompt
+@onready var interact_prompt: Label = %InteractPrompt
 
 var _health : Health
 var _hearts : Array[ TextureRect ] = []
@@ -64,6 +65,12 @@ func _on_health_changed( current : int, maximum : int ) -> void:
 	_displayed_health = current
 	_update_low_health_warning( current, maximum )
 	_update_heartbeat( current, maximum )
+	
+func show_interact_prompt() -> void:
+	interact_prompt.visible = true
+
+func hide_interact_prompt() -> void:
+	interact_prompt.visible = false
 
 func _on_died() -> void:
 	game_over.modulate.a = 0.0

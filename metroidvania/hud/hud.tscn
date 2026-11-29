@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bj6cms55sbkvk" path="res://hud/hud.gd" id="1_hud"]
 [ext_resource type="Texture2D" uid="uid://cqa1n6ej4l0h2" path="res://hud/sprites/hud_skull.png" id="2_skull"]
 [ext_resource type="Theme" uid="uid://dtu6aor7cgwce" path="res://ui/theme/game_theme.tres" id="3_theme"]
+[ext_resource type="FontFile" uid="uid://uuhjubagtb2b" path="res://EnkaDotMincho24.ttf" id="3_w8tcp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
 content_margin_left = 6.0
@@ -62,6 +63,16 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
+
+[node name="InteractPrompt" type="Label" parent="Margin" unique_id=27484320]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("3_w8tcp")
+theme_override_font_sizes/font_size = 18
+text = "Segure W para interagir"
 
 [node name="Fx" type="Control" parent="." unique_id=430440695]
 unique_name_in_owner = true

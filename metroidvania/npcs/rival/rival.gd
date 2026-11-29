@@ -3,11 +3,18 @@ extends Node2D
 @export var portrait : Texture2D
 @export var dialogue_lines : Array[String]
 
+var rival_face = preload("res://npcs/rival/sprites/Rival-portrait.png")
+var player_face = preload("res://player/sprites/player_portrait.png")
+
 
 func interact() -> void:
-	print("The Rival's interact function was triggered!")
-	if dialogue_lines.size() > 0:
-		DialogueManager.start_dialogue(portrait, dialogue_lines)
+	var conversation: Array[Dictionary] = [
+		{"portrait": rival_face, "text": "Boa tarde"},
+		{"portrait": player_face, "text": "Que que tem de bom?"},
+		{"portrait": rival_face, "text": "Então fodase"}
+	]
+	
+	DialogueManager.start_dialogue(conversation)
 
 func _on_emote_zone_body_entered(body: Node2D) -> void:
 	print("Something entered! It is named: ", body.name)

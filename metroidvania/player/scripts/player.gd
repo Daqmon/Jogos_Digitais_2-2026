@@ -182,6 +182,7 @@ func _handle_interaction( delta : float ) -> void:
 			# Clear the target to prevent rapid-fire triggering 
 			# (Requires the player to let go and re-enter the area to trigger again)
 			current_interactable = null 
+			hud.hide_interact_prompt()
 	else:
 		# Reset the timer if the player lets go of W early
 		interact_hold_time = 0.0
@@ -194,6 +195,7 @@ func _on_interaction_box_area_entered( area : Area2D ) -> void:
 	if entity and entity.has_method( "interact" ):
 		print("Found an NPC with an interact method!")
 		current_interactable = entity
+		hud.show_interact_prompt()
 
 # Triggered when the player walks away
 func _on_interaction_box_area_exited( area : Area2D ) -> void:
@@ -201,4 +203,4 @@ func _on_interaction_box_area_exited( area : Area2D ) -> void:
 	if entity == current_interactable:
 		current_interactable = null
 		interact_hold_time = 0.0
-	
+		hud.hide_interact_prompt()
