@@ -1,7 +1,8 @@
 class_name PlayerStateDash extends PlayerState
 
+@export var min_dash_duration : float = 0.11 # The shortest possible tap dash
+@export var max_dash_duration : float = 0.20 # The longest possible held dash
 @export var dash_speed : float = 480.0
-@export var dash_duration : float = 0.13
 @export var dash_cooldown : float = 0.25
 @export var ghost_interval : float = 0.04
 var ghost_timer : float = 0.0
@@ -18,7 +19,7 @@ func init() -> void:
 
 func enter() -> void:
 	attack_buffered = false
-	timer = dash_duration
+	timer = max_dash_duration
 	player.animation_player.play( "dash" )
 	previous_gravity_multiplier = player.gravity_multiplier
 	
@@ -67,6 +68,11 @@ func physics_process( delta : float ) -> PlayerState:
 	if ghost_timer <= 0.0:
 		spawn_ghost()
 		ghost_timer = ghost_interval
+		
+	var time_elapsed = max_dash_duration - timer
+	# If we passed the minimum time and the player let go of the button, cut it short
+	if time_elapsed >= min_dash_duration and not Input.is_action_pressed("dash"):
+		timer = 0.0
 	
 	if timer <= 0.0:
 		if attack_buffered:
