@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://bf6mk1ly1jhr7" path="res://ui/pause_menu.tscn" id="18_pause"]
 [ext_resource type="Texture2D" uid="uid://tmkgyfdcas4h" path="res://player/sprites/Jump-Dash-Smoke-Sheet.png" id="23_g4c7l"]
 [ext_resource type="Texture2D" uid="uid://s8j24rk6myox" path="res://player/sprites/DashSmoke-Sheet.png" id="23_s7qer"]
+[ext_resource type="Texture2D" uid="uid://dirf2i1sm4ehg" path="res://player/sprites/LandSmoke-Sheet.png" id="25_knn7v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2fjfn"]
 size = Vector2(16, 45)
@@ -965,6 +966,49 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1so5t"]
+atlas = ExtResource("25_knn7v")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55jnj"]
+atlas = ExtResource("25_knn7v")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dx5ib"]
+atlas = ExtResource("25_knn7v")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2xo5"]
+atlas = ExtResource("25_knn7v")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_art4l"]
+atlas = ExtResource("25_knn7v")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y4yy2"]
+animations = [{
+"frames": [{
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_1so5t")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_55jnj")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_dx5ib")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_a2xo5")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_art4l")
+}],
+"loop": 0,
+"name": &"land_puff",
+"speed": 5.0
+}]
+
 [node name="Player" type="CharacterBody2D" unique_id=1800775826 groups=["player"]]
 z_index = 1
 collision_layer = 16
@@ -1115,4 +1159,13 @@ position = Vector2(-45, -19)
 sprite_frames = SubResource("SpriteFrames_0xsp2")
 animation = &"air_puff"
 
+[node name="LandSmoke" type="AnimatedSprite2D" parent="." unique_id=839846115]
+top_level = true
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_y4yy2")
+animation = &"land_puff"
+frame = 4
+frame_progress = 1.0
+
 [connection signal="animation_finished" from="DashSmoke" to="." method="_on_dash_smoke_animation_finished"]
+[connection signal="animation_finished" from="LandSmoke" to="." method="_on_land_smoke_animation_finished"]

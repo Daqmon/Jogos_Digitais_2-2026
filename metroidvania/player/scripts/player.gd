@@ -47,8 +47,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if OS.is_debug_build():
 		_debug_input( event )
-	if event.is_action_released( "jump" ):
-		velocity.y *= 0.5
 	if event.is_action_pressed("jump") and Input.is_action_pressed("down"):
 		one_way_platform_shape_cast.force_shapecast_update()
 		print("Is standing on one-way platform? ", one_way_platform_shape_cast.is_colliding())
@@ -208,3 +206,12 @@ func _on_interaction_box_area_exited( area : Area2D ) -> void:
 
 func _on_dash_smoke_animation_finished() -> void:
 	$DashSmoke.visible = false
+
+
+func trigger_land_smoke() -> void:
+	$LandSmoke.global_position = global_position + Vector2(0, -30)
+	$LandSmoke.visible = true
+	$LandSmoke.play("land_puff")
+
+func _on_land_smoke_animation_finished() -> void:
+	$LandSmoke.visible = false
