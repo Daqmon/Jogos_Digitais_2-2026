@@ -258,7 +258,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_g7i00"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yq3jq"]
-size = Vector2(60, 34)
+size = Vector2(62, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y4yy2"]
 size = Vector2(51, 41)
@@ -290,6 +290,7 @@ script = ExtResource("6_cihm3")
 metadata/_custom_type_script = "uid://dfxiyvst84wql"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1439753066]
+position = Vector2(1, -2)
 shape = SubResource("RectangleShape2D_yq3jq")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=282395738]

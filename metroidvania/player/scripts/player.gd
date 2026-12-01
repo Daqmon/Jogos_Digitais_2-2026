@@ -43,6 +43,16 @@ func _ready() -> void:
 	interaction_box.area_entered.connect(_on_interaction_box_area_entered)
 	interaction_box.area_exited.connect(_on_interaction_box_area_exited)
 
+	# --- NEW PLAYER MANAGER LOGIC ---
+	if PlayerManager.current_health == -1:
+		PlayerManager.current_health = health.max_health
+		
+	# 1. Safely load the carried-over health and update the HUD
+	health.load_health(PlayerManager.current_health)
+	
+	# 2. Save this exact health as the respawn checkpoint for this specific room
+	PlayerManager.checkpoint_health = health.current_health
+
 # Runs everytime a button is pressed (and the input is not consumed by UI)
 func _unhandled_input(event: InputEvent) -> void:
 	if OS.is_debug_build():
@@ -100,11 +110,21 @@ func change_state( new_state : PlayerState ) -> void:
 func _on_damage_taken( attack_area : AttackArea ) -> void:
 	if health.is_dead():
 		return
+		
 	health.take_damage( attack_area.damage )
+	
+	# --- FIXED PLAYER MANAGER LOGIC ---
+	# Only overwrite the manager if we survived. 
+	# If we died, _on_died() is handling the checkpoint!
+	if not health.is_dead():
+		PlayerManager.current_health = health.current_health
+	# ----------------------------------
+	
 	if health.is_dead():
 		return
+		
 	damage_area.make_invunerable( invulnerability_time )
-		# Knock back away from whatever hit us, then stun.
+	
 	var dir := signf( global_position.x - attack_area.global_position.x )
 	if dir == 0.0:
 		dir = 1.0
@@ -113,6 +133,11 @@ func _on_damage_taken( attack_area : AttackArea ) -> void:
 	_blink( invulnerability_time )
 
 func _on_died() -> void:
+	# --- REVERT TO CHECKPOINT ---
+	# We use max() to guarantee they respawn with at least 1 HP!
+	PlayerManager.current_health = max(1, PlayerManager.checkpoint_health)
+	# ----------------------------
+
 	pause_menu.enabled = false
 	damage_area.set_deferred( "monitorable", false )
 	if blink_tween:

@@ -7,6 +7,8 @@ var current_lines : Array[Dictionary] = []
 var current_index : int = 0
 var is_active : bool = false
 
+signal dialogue_finished
+
 func _ready() -> void:
 	# This tells Godot: "Even if the game pauses, keep listening for inputs!"
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -49,3 +51,4 @@ func _end_dialogue() -> void:
 	is_active = false
 	dialogue_ui.hide()
 	get_tree().paused = false # Unpause the game
+	dialogue_finished.emit()

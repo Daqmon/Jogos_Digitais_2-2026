@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://btrk7dcqob0oa" path="res://levelDoor/LevelDoor.tscn" id="7_ulugv"]
 [ext_resource type="PackedScene" uid="uid://ch887hyuvdqk4" path="res://DamagePit/DamagePit.tscn" id="10_yncwd"]
 [ext_resource type="PackedScene" uid="uid://cb7187calto1q" path="res://enemies/flying skull/flying_skull.tscn" id="12_0at4l"]
+[ext_resource type="Script" uid="uid://87in32dqti13" path="res://ArenaLock.gd" id="13_7xn8u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yncwd"]
 texture = ExtResource("1_ufdke")
@@ -2227,6 +2228,11 @@ position = Vector2(1205, 83)
 
 [node name="flyingSkull3" parent="." unique_id=715004405 instance=ExtResource("12_0at4l")]
 position = Vector2(2012, 105)
+
+[node name="ArenaLock" type="Node2D" parent="." unique_id=1964854688 node_paths=PackedStringArray("locked_objects", "enemies_to_defeat")]
+script = ExtResource("13_7xn8u")
+locked_objects = [NodePath("../LevelDoor")]
+enemies_to_defeat = [NodePath("../flyingSkull"), NodePath("../flyingSkull2"), NodePath("../flyingSkull3")]
 
 [editable path="DamagePit3"]
 [editable path="DamagePit2"]

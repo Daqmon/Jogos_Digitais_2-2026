@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 DialogueManager="*uid://wvbpedads8ml"
+PlayerManager="*uid://dbf7aig5jgisl"
 
 [display]
 

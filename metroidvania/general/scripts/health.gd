@@ -44,3 +44,7 @@ func set_max_health( value : int ) -> void:
 		return
 	current_health = mini( current_health, max_health )
 	health_changed.emit( current_health, max_health )
+	
+func load_health( value : int ) -> void:
+	current_health = mini( maxi(value, 0), max_health )
+	health_changed.emit( current_health, max_health )

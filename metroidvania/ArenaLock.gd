@@ -1,37 +1,37 @@
 extends Node
 
-@export var locked_object: Node 
+# This is now an Array, so you can assign multiple objects to a single lock!
+@export var locked_objects: Array[Node] 
 @export var enemies_to_defeat: Array[Node]
 
-var _interact_area: Area2D
+var _interact_areas: Array[Area2D] = []
+var _is_locked := true
 
 func _ready() -> void:
-	if locked_object:
-		# Wait for the door's _ready() function to finish so it doesn't overwrite us!
-		if not locked_object.is_node_ready():
-			await locked_object.ready
-			
-		# 1. Automatically find the Area2D inside your door
-		for child in locked_object.get_children():
-			if child is Area2D:
-				_interact_area = child
-				break
+	for obj in locked_objects:
+		if not obj: continue
 		
-		# 2. Turn off the door's trigger box
-		if _interact_area:
-			_interact_area.monitorable = false
-			_interact_area.monitoring = false
+		# Wait for each object to finish its own setup
+		if not obj.is_node_ready():
+			await obj.ready
 			
-		# 3. Hide the InteractPrompt bubble
-		if locked_object.has_node("InteractPrompt"):
-			locked_object.get_node("InteractPrompt").visible = false
+		# Find the Area2D inside each object
+		for child in obj.get_children():
+			if child is Area2D:
+				_interact_areas.append(child)
+				child.monitorable = false
+				child.monitoring = false
+				break
+				
+		# Hide the bubble for each object
+		if obj.has_node("InteractPrompt"):
+			obj.get_node("InteractPrompt").visible = false
 
 func _process(_delta: float) -> void:
-	if not _interact_area or _interact_area.monitorable:
+	if not _is_locked:
 		return 
 		
 	var all_cleared := true
-	
 	for enemy in enemies_to_defeat:
 		if is_instance_valid(enemy):
 			if not enemy.get("is_dead"):
@@ -42,14 +42,21 @@ func _process(_delta: float) -> void:
 		_unlock_prompt()
 
 func _unlock_prompt() -> void:
-	print("Arena cleared! Unlocking the door...")
+	_is_locked = false
+	print("Arena cleared! Unlocking everything...")
 	
-	# Turn the interaction box back on
-	_interact_area.set_deferred("monitorable", true)
-	_interact_area.set_deferred("monitoring", true)
+	# Turn all interaction boxes back on
+	for area in _interact_areas:
+		if is_instance_valid(area):
+			area.set_deferred("monitorable", true)
+			area.set_deferred("monitoring", true)
 	
-	# Make the bubble visible again
-	if locked_object.has_node("InteractPrompt"):
-		locked_object.get_node("InteractPrompt").visible = true
-		
+	# Reveal all bubbles and trigger custom reveals
+	for obj in locked_objects:
+		if is_instance_valid(obj):
+			if obj.has_node("InteractPrompt"):
+				obj.get_node("InteractPrompt").visible = true
+			if obj.has_method("reveal"):
+				obj.reveal()
+			
 	set_process(false)

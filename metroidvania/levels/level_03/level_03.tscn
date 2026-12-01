@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://dungkvf5nbuhk" path="res://enemies/horse skull/horse_skull.tscn" id="13_pq4p1"]
 [ext_resource type="PackedScene" uid="uid://cb7187calto1q" path="res://enemies/flying skull/flying_skull.tscn" id="14_shrhc"]
 [ext_resource type="PackedScene" uid="uid://btrk7dcqob0oa" path="res://levelDoor/LevelDoor.tscn" id="15_shrhc"]
+[ext_resource type="Texture2D" uid="uid://i273sr8k54je" path="res://player/sprites/player_portrait.png" id="16_2un3k"]
+[ext_resource type="PackedScene" uid="uid://wfbmrlhdjfhm" path="res://monologueitem.tscn" id="16_10g0e"]
+[ext_resource type="PackedScene" uid="uid://c0hhqf73sgx7m" path="res://dialogue/dialogue.tscn" id="17_2un3k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a1syf"]
 texture = ExtResource("1_84pgm")
@@ -5563,17 +5566,25 @@ metadata/_custom_type_script = "uid://cax6h4e3s120g"
 position = Vector2(64, 179)
 metadata/_edit_lock_ = true
 
-[node name="ArenaLock" type="Node2D" parent="." unique_id=255252238 node_paths=PackedStringArray("locked_object", "enemies_to_defeat")]
-script = ExtResource("12_rfe46")
-locked_object = NodePath("../LevelDoor")
-enemies_to_defeat = [NodePath("../flyingSkull"), NodePath("../HorseSkull")]
-
-[node name="HorseSkull" parent="." unique_id=1175610914 instance=ExtResource("13_pq4p1")]
-position = Vector2(519, 151)
-
 [node name="flyingSkull" parent="." unique_id=289477857 instance=ExtResource("14_shrhc")]
 position = Vector2(329, 100)
+
+[node name="ArenaLock" type="Node2D" parent="." unique_id=255252238 node_paths=PackedStringArray("locked_objects", "enemies_to_defeat")]
+script = ExtResource("12_rfe46")
+locked_objects = [NodePath("../Monologueitem")]
+enemies_to_defeat = [NodePath("../flyingSkull"), NodePath("../HorseSkull")]
 
 [node name="LevelDoor" parent="." unique_id=1467219365 instance=ExtResource("15_shrhc")]
 position = Vector2(49, 166)
 next_level_path = "uid://d2akljc6blx44"
+
+[node name="Monologueitem" parent="." unique_id=1771031096 node_paths=PackedStringArray("next_unlock") instance=ExtResource("16_10g0e")]
+position = Vector2(429, 176)
+character_portrait = ExtResource("16_2un3k")
+monologue_lines = Array[String](["Tsk.", "Não tá aqui. Pelo jeito o Jou deve ter levado embora.", "Melhor mandar uma mensagem pra ele.", "...", "A maldição deve estar afetando o sinal...", "...", "Pensando bem, o sinal aqui dentro sempre foi uma porcaria mesmo.", "Vou lá fora ver se melhora."])
+next_unlock = NodePath("../LevelDoor")
+
+[node name="DialogueUI" parent="." unique_id=1249055951 instance=ExtResource("17_2un3k")]
+
+[node name="HorseSkull" parent="." unique_id=1175610914 instance=ExtResource("13_pq4p1")]
+position = Vector2(510, 152)
