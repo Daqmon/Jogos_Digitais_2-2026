@@ -269,7 +269,6 @@ size = Vector2(46, 28)
 [node name="HorseSkull" type="CharacterBody2D" unique_id=1175610914]
 z_index = 1
 collision_layer = 32
-collision_mask = 3
 script = ExtResource("1_qqyyv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1255458375]
@@ -279,8 +278,8 @@ frame = 10
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=250776036]
-position = Vector2(0.5, 7.5)
-scale = Vector2(3, 3)
+position = Vector2(0.5, 12.755)
+scale = Vector2(2.41, 2.41)
 shape = SubResource("CircleShape2D_g7i00")
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1524583462]

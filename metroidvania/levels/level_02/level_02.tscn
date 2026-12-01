@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://btrk7dcqob0oa" path="res://levelDoor/LevelDoor.tscn" id="7_ulugv"]
 [ext_resource type="PackedScene" uid="uid://ch887hyuvdqk4" path="res://DamagePit/DamagePit.tscn" id="10_yncwd"]
 [ext_resource type="PackedScene" uid="uid://cb7187calto1q" path="res://enemies/flying skull/flying_skull.tscn" id="12_0at4l"]
-[ext_resource type="PackedScene" uid="uid://dungkvf5nbuhk" path="res://enemies/horse skull/horse_skull.tscn" id="13_7xn8u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yncwd"]
 texture = ExtResource("1_ufdke")
@@ -2218,7 +2217,7 @@ scale = Vector2(5.81, 5.81)
 
 [node name="LevelDoor" parent="." unique_id=1467219365 instance=ExtResource("7_ulugv")]
 position = Vector2(2047, 165)
-next_level_path = "uid://d2akljc6blx44"
+next_level_path = "uid://du63g6k7bgyq0"
 
 [node name="flyingSkull" parent="." unique_id=289477857 instance=ExtResource("12_0at4l")]
 position = Vector2(865, 124)
@@ -2226,8 +2225,8 @@ position = Vector2(865, 124)
 [node name="flyingSkull2" parent="." unique_id=2006255598 instance=ExtResource("12_0at4l")]
 position = Vector2(1205, 83)
 
-[node name="HorseSkull" parent="." unique_id=1175610914 instance=ExtResource("13_7xn8u")]
-position = Vector2(1995, 152)
+[node name="flyingSkull3" parent="." unique_id=715004405 instance=ExtResource("12_0at4l")]
+position = Vector2(2012, 105)
 
 [editable path="DamagePit3"]
 [editable path="DamagePit2"]
