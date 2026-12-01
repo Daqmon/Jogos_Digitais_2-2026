@@ -41,7 +41,7 @@ enum State { WALK, WINDUP, LEAP, ATTACK, DEAD }
 
 @export_group("Melee")
 @export var melee_range := 70.0
-@export var melee_damage := 2
+@export var melee_damage := 1
 @export var melee_cooldown := 2.5
 ## First and last frame of the attack animation that can hurt the player.
 @export var hit_frames := Vector2i(9, 10)

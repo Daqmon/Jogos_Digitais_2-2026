@@ -338,7 +338,7 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_kb6p2"]
 resource_name = "attack_3"
-length = 0.39999999999999997
+length = 0.4
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1012,7 +1012,7 @@ animations = [{
 [node name="Player" type="CharacterBody2D" unique_id=1800775826 groups=["player"]]
 z_index = 1
 collision_layer = 16
-collision_mask = 3
+collision_mask = 7
 floor_max_angle = 0.87266463
 script = ExtResource("1_oul6g")
 move_speed = 150.0

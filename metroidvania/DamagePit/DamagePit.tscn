@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ch887hyuvdqk4"]
+
+[ext_resource type="Script" uid="uid://cj2ewy5b4xxfm" path="res://DamagePit/damage_pit.gd" id="1_3qaw3"]
+[ext_resource type="Script" uid="uid://dfxiyvst84wql" path="res://general/scripts/attack_area.gd" id="2_3qaw3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xsp2"]
+size = Vector2(16, 16)
+
+[node name="DamagePit" type="Node2D" unique_id=1738820295]
+script = ExtResource("1_3qaw3")
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=2142225846]
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1361510339]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("2_3qaw3")
+metadata/_custom_type_script = "uid://dfxiyvst84wql"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1247279078]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_0xsp2")

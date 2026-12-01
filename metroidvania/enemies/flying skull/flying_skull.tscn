@@ -203,7 +203,7 @@ shape = SubResource("RectangleShape2D_0xsp2")
 position = Vector2(5, 11)
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=107431496]
-wait_time = 2.5
+wait_time = 3.0
 autostart = true
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=893671305]

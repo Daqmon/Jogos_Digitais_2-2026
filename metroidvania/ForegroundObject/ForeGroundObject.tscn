@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b0ngl217i2sbq"]
+
+[ext_resource type="Script" uid="uid://cdvtplb6m35b0" path="res://ForegroundObject/fore_ground_object.gd" id="1_p3c6e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xsp2"]
+
+[node name="ForeGroundObject" type="Sprite2D" unique_id=2053474097]
+z_index = 10
+script = ExtResource("1_p3c6e")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1914163512]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1933679861]
+shape = SubResource("RectangleShape2D_0xsp2")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

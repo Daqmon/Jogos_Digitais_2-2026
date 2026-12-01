@@ -37,7 +37,7 @@ func _ready() -> void:
 	shoot_timer.timeout.connect(_on_shoot_timer_timeout)
 	anim.animation_finished.connect(_on_animation_finished)
 	damage_area.damage_taken.connect(_on_damage_taken)
-	floor_ray.target_position = Vector2(0, max_ground_clearance + 20.0)
+	floor_ray.target_position = Vector2(0, max_ground_clearance + 500.0)
 	contact_area.damage = contact_damage
 	contact_area.set_active(true)
 	bob_nodes = [anim, damage_area, contact_area, muzzle]
@@ -75,20 +75,35 @@ func _physics_process(delta: float) -> void:
 		elif dist < preferred_distance - distance_tolerance:
 			target_velocity = -to_player.normalized() * move_speed
 
-	# Enforce minimum AND maximum height above the ground
+
+# Enforce minimum AND maximum height above the ground
 	if floor_ray.is_colliding():
 		var floor_y := floor_ray.get_collision_point().y
 		var current_clearance := floor_y - global_position.y
 
 		if current_clearance < min_ground_clearance:
+			# Too close to the ground, push up
 			target_velocity.y = minf(target_velocity.y, 0.0)
 			target_velocity.y -= (min_ground_clearance - current_clearance) * 4.0
-		elif current_clearance > max_ground_clearance:
+			
+		elif current_clearance <= max_ground_clearance + 60.0:
+			# Normal ground tracking, push down
 			target_velocity.y = maxf(target_velocity.y, 0.0)
 			target_velocity.y += (current_clearance - max_ground_clearance) * 4.0
+			
+		else:
+			# The floor dropped away drastically (it's a pit!)
+			# Float up to clear ledges, but cap the height slightly above the player.
+			if global_position.y > player.global_position.y - 60.0:
+				target_velocity.y = -40.0
+			else:
+				target_velocity.y = 0.0
 	else:
-		target_velocity.y = maxf(target_velocity.y, 0.0)
-		target_velocity.y += 40.0
+		# Raycast lost the floor completely
+		if global_position.y > player.global_position.y - 60.0:
+			target_velocity.y = -40.0
+		else:
+			target_velocity.y = 0.0
 
 	velocity = velocity.move_toward(target_velocity, acceleration * delta)
 	move_and_slide()
