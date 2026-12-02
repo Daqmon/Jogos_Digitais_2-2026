@@ -165,5 +165,5 @@ position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_okdsb")
 
 [node name="LedgeRayCast" type="RayCast2D" parent="." unique_id=1999202109]
-position = Vector2(20, 6)
-target_position = Vector2(0, 23)
+position = Vector2(20, 1)
+target_position = Vector2(0, 24)

@@ -2159,9 +2159,12 @@ scale = Vector2(19.75, 5.81)
 
 [node name="LevelDoor" parent="." unique_id=1467219365 instance=ExtResource("11_f0ylj")]
 position = Vector2(43, 161)
+next_level_path = "uid://dhlp613wuxsi7"
 
-[node name="ArenaLock" type="Node2D" parent="." unique_id=1147618788]
+[node name="ArenaLock" type="Node2D" parent="." unique_id=1147618788 node_paths=PackedStringArray("locked_objects", "enemies_to_defeat")]
 script = ExtResource("13_invy1")
+locked_objects = [NodePath("../LevelDoor")]
+enemies_to_defeat = [NodePath("../MenacingFlyingSkull")]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1201191594]
 color = Color(0.5687655, 0.6432753, 0.7941406, 1)
@@ -2173,7 +2176,7 @@ position = Vector2(947, 119)
 position = Vector2(65, 96)
 
 [node name="Crawl" parent="." unique_id=205173094 instance=ExtResource("15_aw8w0")]
-position = Vector2(2156, 161)
+position = Vector2(2160, 187)
 
 [node name="Crawl2" parent="." unique_id=115862348 instance=ExtResource("15_aw8w0")]
 position = Vector2(819, 186)

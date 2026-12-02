@@ -133,10 +133,10 @@ func _on_damage_taken( attack_area : AttackArea ) -> void:
 	_blink( invulnerability_time )
 
 func _on_died() -> void:
-	# --- REVERT TO CHECKPOINT ---
-	# We use max() to guarantee they respawn with at least 1 HP!
-	PlayerManager.current_health = max(1, PlayerManager.checkpoint_health)
-	# ----------------------------
+	# --- NEW HEALING RESPAWN LOGIC ---
+	# Give the player full health for their next attempt at this room
+	PlayerManager.current_health = health.max_health
+	# ---------------------------------
 
 	pause_menu.enabled = false
 	damage_area.set_deferred( "monitorable", false )
