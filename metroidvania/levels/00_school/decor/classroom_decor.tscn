@@ -10,9 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://bakci88vebok8" path="res://levels/00_school/decor/sprites/lamp.png" id="17_lamp"]
 [ext_resource type="Texture2D" uid="uid://bfphm4fudwa6e" path="res://levels/00_school/decor/sprites/light_cone.png" id="18_light_cone"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h0hpx"]
-load_path = "res://.godot/imported/seams.png-a7840941f687c765d3c43e3c1c21305d.ctex"
-
 [sub_resource type="Gradient" id="Gradient_topshade"]
 colors = PackedColorArray(0.04, 0.02, 0.1, 0.62, 0.04, 0.02, 0.1, 0)
 
@@ -26,14 +23,6 @@ fill_to = Vector2(0, 1)
 blend_mode = 1
 
 [node name="Decor" type="Node2D" unique_id=1205073406]
-
-[node name="WallSeams" type="Sprite2D" parent="." unique_id=779017197]
-texture_repeat = 2
-position = Vector2(0, -32)
-texture = SubResource("CompressedTexture2D_h0hpx")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 736, 160)
 
 [node name="Grime1" type="Sprite2D" parent="." unique_id=1962299460]
 position = Vector2(150, -32)

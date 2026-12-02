@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var speed := 60.0
 @export var gravity := 980.0
-@export var max_health := 3
+@export var max_health := 2
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ledge_ray: RayCast2D = $LedgeRayCast

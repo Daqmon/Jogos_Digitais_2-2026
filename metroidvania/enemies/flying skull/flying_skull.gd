@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var projectile_scene: PackedScene
-@export var max_health := 4
+@export var max_health := 3
 @export var move_speed := 80.0
 @export var acceleration := 170.0
 @export var preferred_distance := 180.0
@@ -164,7 +164,24 @@ func _on_animation_finished() -> void:
 	elif anim.animation == "death":
 		queue_free()
 
+const SHOT_SOUND_PATH : String = "res://Sounds/eye_shot.wav"
+
+func _play_shot_sound() -> void:
+	var stream : AudioStream = load( SHOT_SOUND_PATH )
+	if stream == null:
+		return
+	var sfx : AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+	sfx.stream = stream
+	sfx.volume_db = -6.0
+	sfx.pitch_scale = randf_range( 0.94, 1.06 )
+	sfx.max_distance = 700.0
+	get_tree().current_scene.add_child( sfx )
+	sfx.global_position = muzzle.global_position
+	sfx.finished.connect( sfx.queue_free )
+	sfx.play()
+
 func shoot() -> void:
+	_play_shot_sound()
 	var p = projectile_scene.instantiate()
 	p.direction = (player.global_position - muzzle.global_position).normalized()
 	get_tree().current_scene.add_child(p)

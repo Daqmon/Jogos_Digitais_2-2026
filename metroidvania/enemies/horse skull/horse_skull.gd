@@ -16,7 +16,7 @@ extends CharacterBody2D
 enum State { WALK, WINDUP, LEAP, ATTACK, DEAD }
 
 @export_group("Health")
-@export var max_health := 18
+@export var max_health := 17
 
 @export_group("Movement")
 @export var walk_speed := 40.0

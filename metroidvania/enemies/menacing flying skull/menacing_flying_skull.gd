@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var projectile_scene: PackedScene
-@export var max_health := 5
+@export var max_health := 4
 @export var move_speed := 100.0
 @export var acceleration := 170.0
 @export var preferred_distance := 200.0
