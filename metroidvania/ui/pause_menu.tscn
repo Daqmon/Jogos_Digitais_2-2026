@@ -67,6 +67,13 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "CONTROLES"
 
+[node name="QuitButton" type="Button" parent="UI/MenuPanel/VBox" unique_id=1693994714]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SAIR DO JOGO"
+
 [node name="ControlsPanel" parent="UI" unique_id=794100403 instance=ExtResource("3_controls")]
 unique_name_in_owner = true
 layout_mode = 1
+
+[connection signal="pressed" from="UI/MenuPanel/VBox/QuitButton" to="." method="_on_quit_button_pressed"]

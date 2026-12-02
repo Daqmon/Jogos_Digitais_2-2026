@@ -122,7 +122,7 @@ func _new_heart_tween( heart : TextureRect ) -> Tween:
 	tween.finished.connect( _set_busy.bind( heart, false ) )
 	return tween
 
-func _set_busy( heart : TextureRect, value : bool ) -> void:
+func _set_busy( heart, value : bool ) -> void:
 	if is_instance_valid( heart ):
 		heart.set_meta( "busy", value )
 

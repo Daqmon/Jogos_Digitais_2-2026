@@ -21,10 +21,17 @@
 [ext_resource type="Script" uid="uid://p0mya2cmisn5" path="res://general/scripts/health.gd" id="15_health"]
 [ext_resource type="Script" uid="uid://dqqepvvj26hg" path="res://general/scripts/damage_area.gd" id="16_damage"]
 [ext_resource type="PackedScene" uid="uid://biai5vqoeobcw" path="res://hud/hud.tscn" id="17_hud"]
+[ext_resource type="AudioStream" uid="uid://ckn5wmxgjb0kk" path="res://Sounds/FEETMisc_STEP-Boots on Generic Ground 1_HY_PC-006.wav" id="18_2uvqg"]
 [ext_resource type="PackedScene" uid="uid://bf6mk1ly1jhr7" path="res://ui/pause_menu.tscn" id="18_pause"]
 [ext_resource type="Texture2D" uid="uid://tmkgyfdcas4h" path="res://player/sprites/Jump-Dash-Smoke-Sheet.png" id="23_g4c7l"]
 [ext_resource type="Texture2D" uid="uid://s8j24rk6myox" path="res://player/sprites/DashSmoke-Sheet.png" id="23_s7qer"]
 [ext_resource type="Texture2D" uid="uid://dirf2i1sm4ehg" path="res://player/sprites/LandSmoke-Sheet.png" id="25_knn7v"]
+[ext_resource type="AudioStream" uid="uid://wq84pl0u2cp5" path="res://Sounds/swing2.wav" id="26_r7pn3"]
+[ext_resource type="AudioStream" uid="uid://bp1833c54ent6" path="res://Sounds/swing3.wav" id="27_b8hi5"]
+[ext_resource type="AudioStream" uid="uid://dmo6n218ri88v" path="res://Sounds/swing.wav" id="28_2uvqg"]
+[ext_resource type="AudioStream" uid="uid://b1lpyaj0wnbus" path="res://Sounds/mixkit-small-hit-in-a-game-2072.wav" id="29_1s1yo"]
+[ext_resource type="AudioStream" uid="uid://c2sapgkb2uwn5" path="res://Sounds/SFX_Jump_09.wav" id="30_b8hi5"]
+[ext_resource type="AudioStream" uid="uid://tgcxi1uhfrio" path="res://Sounds/WHSH_MOVEMENT-Simple Whoosh_HY_PC-005.wav" id="32_1s1yo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2fjfn"]
 size = Vector2(16, 45)
@@ -779,6 +786,11 @@ tracks/4/keys = {
 "values": [1]
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uai2e"]
+random_pitch = 2.8484292
+streams_count = 1
+stream_0/stream = ExtResource("18_2uvqg")
+
 [sub_resource type="Animation" id="Animation_2ieo8"]
 resource_name = "Run"
 loop_mode = 1
@@ -831,6 +843,33 @@ tracks/3/keys = {
 "update": 1,
 "values": [1]
 }
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RunSound")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": SubResource("AudioStreamRandomizer_uai2e")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("18_2uvqg")
+}, {
+"end_offset": 2.0712929,
+"start_offset": 0.0,
+"stream": ExtResource("18_2uvqg")
+}, {
+"end_offset": 2.103948,
+"start_offset": 0.0,
+"stream": ExtResource("18_2uvqg")
+}],
+"times": PackedFloat32Array(0.1, 0.1001, 0.6, 0.60010004)
+}
+tracks/4/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ebec5"]
 _data = {
@@ -1009,6 +1048,12 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_knn7v"]
+streams_count = 3
+stream_0/stream = ExtResource("26_r7pn3")
+stream_1/stream = ExtResource("27_b8hi5")
+stream_2/stream = ExtResource("28_2uvqg")
+
 [node name="Player" type="CharacterBody2D" unique_id=1800775826 groups=["player"]]
 z_index = 1
 collision_layer = 16
@@ -1166,6 +1211,24 @@ sprite_frames = SubResource("SpriteFrames_y4yy2")
 animation = &"land_puff"
 frame = 4
 frame_progress = 1.0
+
+[node name="AttackSound" type="AudioStreamPlayer" parent="." unique_id=1343907630]
+stream = SubResource("AudioStreamRandomizer_knn7v")
+volume_db = -3.014
+pitch_scale = 0.54
+
+[node name="DamageSound" type="AudioStreamPlayer" parent="." unique_id=1486975106]
+stream = ExtResource("29_1s1yo")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1041997306]
+stream = ExtResource("30_b8hi5")
+volume_db = -14.319
+pitch_scale = 0.81
+
+[node name="RunSound" type="AudioStreamPlayer" parent="." unique_id=567438535]
+
+[node name="DashSound" type="AudioStreamPlayer" parent="." unique_id=964760905]
+stream = ExtResource("32_1s1yo")
 
 [connection signal="animation_finished" from="DashSmoke" to="." method="_on_dash_smoke_animation_finished"]
 [connection signal="animation_finished" from="LandSmoke" to="." method="_on_land_smoke_animation_finished"]

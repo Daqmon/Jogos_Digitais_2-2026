@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_damage_taken(attack_area: AttackArea) -> void:
 	var knockback_dir := (global_position - attack_area.global_position).normalized()
-	take_damage(attack_area.damage, knockback_dir * 170.0)
+	take_damage(attack_area.damage, knockback_dir * 90.0)
 
 func take_damage(amount: int = 1, knockback: Vector2 = Vector2.ZERO) -> void:
 	if is_dead:

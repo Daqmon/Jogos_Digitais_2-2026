@@ -8,6 +8,7 @@ func init() -> void:
 	pass
 
 func enter() -> void:
+	player.attack_sound.play()
 	player.animation_player.animation_finished.connect( _on_animation_finished )
 	player.animation_player.play( "jump_attack" )
 	player.attack_area.activate()

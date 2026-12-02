@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dfb3gtk3fl3ky"]
+
+[ext_resource type="Script" uid="uid://dyadmluqvpe4i" path="res://ending_screen.gd" id="1_6ywx6"]
+[ext_resource type="FontFile" uid="uid://uuhjubagtb2b" path="res://EnkaDotMincho24.ttf" id="1_ua8nl"]
+[ext_resource type="FontFile" uid="uid://xomqh2myqnmw" path="res://DotGothic16-Regular.ttf" id="2_6ywx6"]
+
+[node name="EndingScreen" type="Control" unique_id=1251094051]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6ywx6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1508450325]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=93635839]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.0
+offset_top = -25.500069
+offset_right = 114.0
+offset_bottom = 25.500069
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ua8nl")
+theme_override_font_sizes/font_size = 24
+text = "FIM
+OBRIGADO POR JOGAR!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1276324802]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 203.0
+offset_right = 282.0
+offset_bottom = 246.0
+theme_override_fonts/font = ExtResource("2_6ywx6")
+theme_override_font_sizes/font_size = 18
+text = "REJOGAR"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

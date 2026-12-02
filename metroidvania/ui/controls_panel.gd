@@ -7,6 +7,7 @@ const ROWS : Array = [
 	[ "MOVER", [ "left", "right" ] ],
 	[ "PULAR", [ "jump" ] ],
 	[ "ATACAR", [ "attack" ] ],
+	[ "DESVIAR", [ "dash" ] ],
 	[ "PAUSAR", [ "pause" ] ],
 ]
 const KEY_NAMES : Dictionary = {

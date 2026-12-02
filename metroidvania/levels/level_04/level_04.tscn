@@ -16,14 +16,14 @@
 [ext_resource type="PackedScene" uid="uid://bpi47jopmo5t7" path="res://enemies/menacing flying skull/menacing_flying_skull.tscn" id="14_br237"]
 [ext_resource type="PackedScene" uid="uid://bclyh85fqjta7" path="res://enemies/crawl/crawl.tscn" id="15_aw8w0"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_504tu"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aw8w0"]
 texture = ExtResource("1_kpbk0")
 2:3/0 = 0
 3:3/0 = 0
 2:4/0 = 0
 3:4/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_br237"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cbsr5"]
 texture = ExtResource("2_eyabe")
 2:1/0 = 0
 3:1/0 = 0
@@ -37,10 +37,10 @@ texture = ExtResource("2_eyabe")
 3:5/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_aw8w0"]
-sources/0 = SubResource("TileSetAtlasSource_504tu")
-sources/1 = SubResource("TileSetAtlasSource_br237")
+sources/0 = SubResource("TileSetAtlasSource_aw8w0")
+sources/1 = SubResource("TileSetAtlasSource_cbsr5")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cbsr5"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8wiqh"]
 texture = ExtResource("4_6ue22")
 0:0/0 = 0
 1:0/0 = 0
@@ -200,7 +200,7 @@ texture = ExtResource("4_6ue22")
 13:7/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_8wiqh"]
-sources/0 = SubResource("TileSetAtlasSource_cbsr5")
+sources/0 = SubResource("TileSetAtlasSource_8wiqh")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vfgtp"]
 texture = ExtResource("5_3atky")
@@ -1729,7 +1729,7 @@ sources/0 = SubResource("TileSetAtlasSource_vfgtp")
 sources/1 = SubResource("TileSetAtlasSource_01pop")
 sources/2 = SubResource("TileSetAtlasSource_fxfey")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_082su"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s3asr"]
 texture = ExtResource("7_f31oo")
 margins = Vector2i(1, 1)
 separation = Vector2i(1, 1)
@@ -1840,7 +1840,7 @@ texture_region_size = Vector2i(24, 24)
 [sub_resource type="TileSet" id="TileSet_lsyfy"]
 tile_size = Vector2i(24, 24)
 physics_layer_0/collision_layer = 1
-sources/3 = SubResource("TileSetAtlasSource_082su")
+sources/3 = SubResource("TileSetAtlasSource_s3asr")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ovcn4"]
 distance = -288.0

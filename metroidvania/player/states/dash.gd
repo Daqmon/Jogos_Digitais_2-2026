@@ -29,12 +29,14 @@ func enter() -> void:
 		smoke.flip_h = player.sprite_2d.flip_h
 		var x_offset = -15 * player.facing_direction 
 		var y_offset = -15 
+		player.dash_sound.play()
 		smoke.global_position = player.global_position + Vector2(x_offset, y_offset)
 		smoke.play("dash_puff")
 	else:
 		smoke.flip_h = not player.sprite_2d.flip_h
 		var x_offset = -15 * player.facing_direction
 		var y_offset = -12
+		player.dash_sound.play()
 		smoke.global_position = player.global_position + Vector2(x_offset, y_offset)
 		smoke.play("air_puff")
 	

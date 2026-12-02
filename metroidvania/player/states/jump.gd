@@ -6,6 +6,8 @@ func init() -> void:
 	pass
 	
 func enter() -> void:
+	player.jump_sound.pitch_scale = randf_range(0.8, 1.2)
+	player.jump_sound.play()
 	player.animation_player.play( "jump" )
 	player.animation_player.pause()
 	player.velocity.y = -jump_velocity

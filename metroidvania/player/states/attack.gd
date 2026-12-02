@@ -53,6 +53,7 @@ func physics_process( _delta : float ) -> PlayerState:
 	return null
 	
 func do_attack() -> void:
+	player.attack_sound.play()
 	player.animation_player.play( attack_anims[ combo ] )
 	player.attack_area.activate()
 

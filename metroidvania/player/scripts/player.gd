@@ -14,6 +14,11 @@ class_name Player extends CharacterBody2D
 @onready var hud: HUD = %HUD
 @onready var pause_menu: PauseMenu = %PauseMenu
 @onready var interaction_box: Area2D = $InteractionBox
+@onready var attack_sound: AudioStreamPlayer = $AttackSound
+@onready var damage_sound: AudioStreamPlayer = $DamageSound
+@onready var jump_sound: AudioStreamPlayer = $JumpSound
+@onready var run_sound: AudioStreamPlayer = $RunSound
+@onready var dash_sound: AudioStreamPlayer = $DashSound
 
 @export var move_speed : float = 180
 @export var max_fall_velocity : float = 600.0
@@ -39,19 +44,27 @@ func _ready() -> void:
 	initilize_states()
 	damage_area.damage_taken.connect( _on_damage_taken )
 	health.died.connect( _on_died )
-	hud.bind_health( health )
-	interaction_box.area_entered.connect(_on_interaction_box_area_entered)
-	interaction_box.area_exited.connect(_on_interaction_box_area_exited)
-
-	# --- NEW PLAYER MANAGER LOGIC ---
+	
+	# --- UPDATED PLAYER MANAGER LOGIC ---
+	# 1. Sync the max health with the Autoload FIRST
+	health.max_health = PlayerManager.max_health
+	
+	# 2. If starting a new game (-1), fill health to the new max
 	if PlayerManager.current_health == -1:
-		PlayerManager.current_health = health.max_health
+		PlayerManager.current_health = PlayerManager.max_health
 		
-	# 1. Safely load the carried-over health and update the HUD
+	# 3. Safely load the carried-over current health
 	health.load_health(PlayerManager.current_health)
 	
-	# 2. Save this exact health as the respawn checkpoint for this specific room
+	# 4. Save this exact health as the respawn checkpoint
 	PlayerManager.checkpoint_health = health.current_health
+	# ------------------------------------
+
+	# Bind the HUD AFTER updating max_health so it draws the correct number of hearts!
+	hud.bind_health( health )
+
+	interaction_box.area_entered.connect(_on_interaction_box_area_entered)
+	interaction_box.area_exited.connect(_on_interaction_box_area_exited)
 
 # Runs everytime a button is pressed (and the input is not consumed by UI)
 func _unhandled_input(event: InputEvent) -> void:
@@ -108,6 +121,7 @@ func change_state( new_state : PlayerState ) -> void:
 	$Label.text = current_state.name
 	
 func _on_damage_taken( attack_area : AttackArea ) -> void:
+	damage_sound.play()
 	if health.is_dead():
 		return
 		

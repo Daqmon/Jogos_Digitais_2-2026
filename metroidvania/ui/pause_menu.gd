@@ -48,3 +48,9 @@ func _on_controls_closed() -> void:
 func _exit_tree() -> void:
 	if get_tree():
 		get_tree().paused = false
+
+
+func _on_quit_button_pressed() -> void:
+	get_tree().paused = false 
+	
+	get_tree().quit()

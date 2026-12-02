@@ -240,6 +240,7 @@ size = Vector2(283, 129)
 script = ExtResource("1_vw2yj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1363915389]
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_4henb")
 hframes = 8
 
@@ -273,3 +274,6 @@ shape = SubResource("RectangleShape2D_puxs0")
 
 [connection signal="area_entered" from="TriggerZone" to="." method="_on_trigger_zone_area_entered"]
 [connection signal="area_exited" from="TriggerZone" to="." method="_on_trigger_zone_area_exited"]
+[connection signal="animation_finished" from="Emote" to="." method="_on_emote_animation_finished"]
+[connection signal="body_entered" from="EmoteZone" to="." method="_on_emote_zone_body_entered"]
+[connection signal="body_exited" from="EmoteZone" to="." method="_on_emote_zone_body_exited"]

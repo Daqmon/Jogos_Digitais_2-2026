@@ -1,6 +1,6 @@
 class_name MainMenu extends Control
 
-@export_file( "*.tscn" ) var first_level : String = "res://levels/00_school/01.tscn"
+@export_file( "*.tscn" ) var first_level : String = "res://levels/level_01/level_01.tscn"
 
 @onready var title_box : VBoxContainer = %TitleBox
 @onready var out_label : Label = %OutLabel

@@ -19,7 +19,9 @@
 [ext_resource type="Texture2D" uid="uid://04wg7yuvtjvy" path="res://levels/level_01/outside decor/Tall Grass.png" id="18_mpe61"]
 [ext_resource type="Script" uid="uid://cax6h4e3s120g" path="res://general/scripts/level_bounds.gd" id="19_k2ol6"]
 [ext_resource type="PackedScene" uid="uid://c0hhqf73sgx7m" path="res://dialogue/dialogue.tscn" id="20_07koe"]
+[ext_resource type="PackedScene" uid="uid://bjo8jjk7obqw5" path="res://npcs/friendgirl/friendgirl.tscn" id="21_4x1lp"]
 [ext_resource type="PackedScene" uid="uid://btrk7dcqob0oa" path="res://levelDoor/LevelDoor.tscn" id="22_fqpc6"]
+[ext_resource type="Script" uid="uid://87in32dqti13" path="res://ArenaLock.gd" id="22_paojs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_752bm"]
 texture = ExtResource("6_5uwmi")
@@ -5977,6 +5979,18 @@ shape = SubResource("WorldBoundaryShape2D_0xsp2")
 
 [node name="LevelDoor" parent="." unique_id=1467219365 instance=ExtResource("22_fqpc6")]
 position = Vector2(1821, 285)
+next_level_path = "uid://bvm4ekf4j37fw"
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=633094814]
-color = Color(0.43137255, 0.4862745, 0.8666667, 1)
+color = Color(0.43341333, 0.3588347, 0.92358375, 1)
+
+[node name="Friendgirl" parent="." unique_id=181683035 instance=ExtResource("21_4x1lp")]
+z_index = 1
+position = Vector2(1568, 275)
+
+[node name="ArenaLock" type="Node2D" parent="." unique_id=2058745471 node_paths=PackedStringArray("locked_objects", "enemies_to_defeat")]
+script = ExtResource("22_paojs")
+locked_objects = [NodePath("../LevelDoor")]
+enemies_to_defeat = [NodePath("../Friendgirl")]
+
+[connection signal="dialogue_finished" from="Friendgirl" to="ArenaLock" method="_unlock_prompt"]
