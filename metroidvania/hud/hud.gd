@@ -13,6 +13,7 @@ const FLASH : Color = Color( 3.0, 3.0, 3.0 )
 @onready var game_over : Control = %GameOver
 @onready var restart_prompt : Label = %RestartPrompt
 @onready var interact_prompt: Label = %InteractPrompt
+@onready var lives_label: Label = %LivesLabel
 
 var _health : Health
 var _hearts : Array[ TextureRect ] = []
@@ -72,11 +73,27 @@ func show_interact_prompt() -> void:
 func hide_interact_prompt() -> void:
 	interact_prompt.visible = false
 
+func _process(delta: float) -> void:
+	if lives_label:
+		lives_label.text = "x " + str(PlayerManager.current_lives)
+
 func _on_died() -> void:
 	game_over.modulate.a = 0.0
 	game_over.visible = true
 	var tween : Tween = create_tween()
 	tween.tween_property( game_over, "modulate:a", 1.0, 0.8 )
+	
+	# Grab the Title label (since it doesn't have a % in your screenshot)
+	var title_label = game_over.get_node("Center/VBox/Title")
+	
+	if PlayerManager.current_lives > 0:
+		title_label.text = "VOCÊ MORREU"
+		restart_prompt.text = "Pressione %s para tentar de novo" % _get_action_key_name("attack")
+	else:
+		title_label.text = "FIM DE JOGO"
+		restart_prompt.text = "Pressione %s para reiniciar o jogo" % _get_action_key_name("attack")
+		
+	show_restart_prompt()
 
 # Adds/removes hearts so the container always has `amount` of them
 func _sync_heart_count( amount : int, intro : bool ) -> void:

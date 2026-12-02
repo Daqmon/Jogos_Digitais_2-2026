@@ -133,17 +133,22 @@ func _on_damage_taken( attack_area : AttackArea ) -> void:
 	_blink( invulnerability_time )
 
 func _on_died() -> void:
-	# --- NEW HEALING RESPAWN LOGIC ---
-	# Give the player full health for their next attempt at this room
-	PlayerManager.current_health = health.max_health
-	# ---------------------------------
+	# 1. Deduct the life
+	PlayerManager.current_lives -= 1
+	
+	# 2. Only prep the health if they have lives left
+	if PlayerManager.current_lives > 0:
+		PlayerManager.current_health = health.max_health
+		
+	# (Notice we completely removed the 'else: PlayerManager.reset_game()' from here!)
 
+	# 3. Proceed with the normal death animation
 	pause_menu.enabled = false
-	damage_area.set_deferred( "monitorable", false )
+	damage_area.set_deferred("monitorable", false)
 	if blink_tween:
 		blink_tween.kill()
 	sprite_2d.modulate.a = 1.0
-	change_state( current_state.dead )
+	change_state(current_state.dead)
 
 # Flickers the sprite while the player is invulnerable
 func _blink( duration : float ) -> void:
