@@ -137,7 +137,9 @@ func _on_damage_taken( attack_area : AttackArea ) -> void:
 	if health.is_dead():
 		return
 		
-	damage_area.make_invunerable( invulnerability_time )
+	# A vulnerabilidade termina junto com a piscada (ver _blink / _on_blink_finished),
+	# para que as duas nunca fiquem dessincronizadas.
+	damage_area.set_deferred( "monitorable", false )
 	
 	var dir := signf( global_position.x - attack_area.global_position.x )
 	if dir == 0.0:
@@ -164,16 +166,25 @@ func _on_died() -> void:
 	sprite_2d.modulate.a = 1.0
 	change_state(current_state.dead)
 
-# Flickers the sprite while the player is invulnerable
+# Flickers the sprite while the player is invulnerable.
+# The tween is the single source of truth: it lasts exactly `duration` and, when it
+# finishes, it is what makes the player vulnerable again.
 func _blink( duration : float ) -> void:
 	if blink_tween:
 		blink_tween.kill()
 	const BLINK_STEP : float = 0.08
+	var cycles : int = maxi( 1, roundi( duration / ( BLINK_STEP * 2.0 ) ) )
+	var step : float = duration / ( cycles * 2.0 )
 	blink_tween = create_tween()
-	for i in int( duration / ( BLINK_STEP * 2.0 ) ):
-		blink_tween.tween_property( sprite_2d, "modulate:a", 0.25, BLINK_STEP )
-		blink_tween.tween_property( sprite_2d, "modulate:a", 1.0, BLINK_STEP )
-	blink_tween.tween_property( sprite_2d, "modulate:a", 1.0, 0.0 )
+	for i in cycles:
+		blink_tween.tween_property( sprite_2d, "modulate:a", 0.25, step )
+		blink_tween.tween_property( sprite_2d, "modulate:a", 1.0, step )
+	blink_tween.finished.connect( _on_blink_finished )
+
+func _on_blink_finished() -> void:
+	sprite_2d.modulate.a = 1.0
+	if not health.is_dead():
+		damage_area.set_deferred( "monitorable", true )
 
 # Debug only (stripped from exported release builds): 1 = take damage, 2 = heal, 3 = +1 max health
 func _debug_input( event : InputEvent ) -> void:

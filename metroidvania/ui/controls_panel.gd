@@ -8,6 +8,7 @@ const ROWS : Array = [
 	[ "PULAR", [ "jump" ] ],
 	[ "ATACAR", [ "attack" ] ],
 	[ "DESVIAR", [ "dash" ] ],
+	[ "INTERAGIR", [ "up" ] ],
 	[ "PAUSAR", [ "pause" ] ],
 ]
 const KEY_NAMES : Dictionary = {

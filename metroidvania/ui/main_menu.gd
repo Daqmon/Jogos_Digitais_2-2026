@@ -15,10 +15,14 @@ class_name MainMenu extends Control
 @onready var hero : Sprite2D = %Hero
 @onready var fade : ColorRect = %Fade
 
+const MENU_MUSIC : String = "res://Sounds/menu_theme.ogg"
+
 var _starting : bool = false
+var _music : AudioStreamPlayer
 
 func _ready() -> void:
 	GameSettings.load_settings()
+	_start_music()
 	start_button.pressed.connect( _on_start_pressed )
 	settings_button.pressed.connect( _open_panel.bind( settings_panel, settings_button ) )
 	controls_button.pressed.connect( _open_panel.bind( controls_panel, controls_button ) )
@@ -26,12 +30,27 @@ func _ready() -> void:
 	controls_panel.closed.connect( _on_panel_closed.bind( controls_button ) )
 	start_button.grab_focus()
 	_play_intro()
+# Música do menu: baixo atmosférico em loop.
+func _start_music() -> void:
+	var stream : AudioStream = load( MENU_MUSIC )
+	if stream == null:
+		return
+	if stream is AudioStreamOggVorbis:
+		( stream as AudioStreamOggVorbis ).loop = true
+	_music = AudioStreamPlayer.new()
+	_music.stream = stream
+	_music.volume_db = -6.0
+	add_child( _music )
+	_music.play()
+
 func _on_start_pressed() -> void:
 	if _starting:
 		return
 	_starting = true
 	var tween : Tween = create_tween()
 	tween.tween_property( fade, "color:a", 1.0, 0.4 )
+	if _music:
+		tween.parallel().tween_property( _music, "volume_db", -40.0, 0.4 )
 	tween.tween_callback( get_tree().change_scene_to_file.bind( first_level ) )
 
 func _open_panel( panel : Control, _opener : Button ) -> void:
