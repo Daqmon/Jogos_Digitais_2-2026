@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cax6h4e3s120g" path="res://general/scripts/level_bounds.gd" id="3_6popj"]
 [ext_resource type="PackedScene" uid="uid://dxaleorj6d43s" path="res://npcs/rival/rival.tscn" id="5_pes0c"]
 [ext_resource type="PackedScene" uid="uid://c0hhqf73sgx7m" path="res://dialogue/dialogue.tscn" id="6_ls6ie"]
+[ext_resource type="PackedScene" uid="uid://bclyh85fqjta7" path="res://enemies/crawl/crawl.tscn" id="7_u3r6k"]
 [ext_resource type="PackedScene" uid="uid://bmbyf0dkfa87p" path="res://levels/00_school/decor/classroom_decor.tscn" id="9_decor"]
 
 [node name="01" type="Node2D" unique_id=1553462891]
@@ -38,3 +39,9 @@ metadata/_custom_type_script = "uid://cax6h4e3s120g"
 position = Vector2(291, 192)
 
 [node name="DialogueUI" parent="." unique_id=1249055951 instance=ExtResource("6_ls6ie")]
+
+[node name="Crawl" parent="." unique_id=969689537 instance=ExtResource("7_u3r6k")]
+position = Vector2(582, 198)
+
+[node name="Crawl2" parent="." unique_id=2037309075 instance=ExtResource("7_u3r6k")]
+position = Vector2(425, 214)

@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://5y1advq1k8px"]
+
+[ext_resource type="Script" uid="uid://62d4eebkp4de" path="res://enemies/menacing flying skull/menacing_projectile.gd" id="1_w3x6p"]
+[ext_resource type="PackedScene" uid="uid://cc0a1g3hqkxl4" path="res://enemies/menacing flying skull/evil_eye/evil_eye.tscn" id="2_3nwhv"]
+[ext_resource type="Script" uid="uid://dfxiyvst84wql" path="res://general/scripts/attack_area.gd" id="3_ujkqs"]
+[ext_resource type="Texture2D" uid="uid://bwe23yooyhei3" path="res://enemies/menacing flying skull/evil_eye/eye_rolls.png" id="3_y2ubt"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h02t8"]
+
+[sub_resource type="Gradient" id="Gradient_6jxtp"]
+colors = PackedColorArray(1, 0.078431375, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0xsp2"]
+gradient = SubResource("Gradient_6jxtp")
+width = 12
+height = 13
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nwhv"]
+atlas = ExtResource("3_y2ubt")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iju8y"]
+atlas = ExtResource("3_y2ubt")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6j5t"]
+atlas = ExtResource("3_y2ubt")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ee008"]
+atlas = ExtResource("3_y2ubt")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_debhj"]
+atlas = ExtResource("3_y2ubt")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4sqnr"]
+atlas = ExtResource("3_y2ubt")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0xsp2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nwhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iju8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6j5t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ee008")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_debhj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4sqnr")
+}],
+"loop": 1,
+"name": &"bulletAnimation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xsp2"]
+size = Vector2(18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y4yy2"]
+size = Vector2(16, 17)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1245319031]
+collision_layer = 0
+script = ExtResource("1_w3x6p")
+spawned_enemy_scene = ExtResource("2_3nwhv")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=148659516]
+material = SubResource("CanvasItemMaterial_h02t8")
+position = Vector2(0, -2.0000007)
+scale = Vector2(2.2083333, 1.8698226)
+texture = SubResource("GradientTexture2D_0xsp2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1833361961]
+position = Vector2(-156, -169)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_0xsp2")
+animation = &"bulletAnimation"
+frame_progress = 0.89576375
+centered = false
+offset = Vector2(3.59, 7.645)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=671198609]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_0xsp2")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=492521743]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_ujkqs")
+metadata/_custom_type_script = "uid://dfxiyvst84wql"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1734489326]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_y4yy2")

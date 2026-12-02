@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://xwrtyaskalya" path="res://levels/level_01/School/Terrain (24x24) (2).png" id="2_84pgm"]
 [ext_resource type="PackedScene" uid="uid://dd0te187ig2kn" path="res://player/player.tscn" id="2_a1syf"]
 [ext_resource type="Texture2D" uid="uid://bakci88vebok8" path="res://levels/00_school/decor/sprites/lamp.png" id="2_kraxk"]
-[ext_resource type="Texture2D" uid="uid://bfphm4fudwa6e" path="res://levels/00_school/decor/sprites/light_cone.png" id="3_te2qc"]
 [ext_resource type="Texture2D" uid="uid://dmiv4de5b0g42" path="res://levels/tilesets/sprites/tilemap.png" id="6_i3dki"]
 [ext_resource type="Texture2D" uid="uid://bywcjfqkusokc" path="res://levels/level_01/School/Tilesetv3.png" id="6_mjgir"]
 [ext_resource type="Script" uid="uid://cax6h4e3s120g" path="res://general/scripts/level_bounds.gd" id="7_i3dki"]
@@ -5479,33 +5478,17 @@ metadata/_edit_lock_ = true
 position = Vector2(65, 29)
 texture = ExtResource("2_kraxk")
 
-[node name="Light" type="Sprite2D" parent="Lamp" unique_id=166502746]
-position = Vector2(0, 61)
-texture = ExtResource("3_te2qc")
-
 [node name="Lamp" type="Sprite2D" parent="Lamp" unique_id=1892665045]
 position = Vector2(130, 1)
 texture = ExtResource("2_kraxk")
-
-[node name="Light" type="Sprite2D" parent="Lamp/Lamp" unique_id=408961460]
-position = Vector2(0, 61)
-texture = ExtResource("3_te2qc")
 
 [node name="Lamp2" type="Sprite2D" parent="Lamp" unique_id=410867997]
 position = Vector2(260, 1)
 texture = ExtResource("2_kraxk")
 
-[node name="Light" type="Sprite2D" parent="Lamp/Lamp2" unique_id=336471035]
-position = Vector2(0, 61)
-texture = ExtResource("3_te2qc")
-
 [node name="Lamp2" type="Sprite2D" parent="Lamp/Lamp2" unique_id=1547988324]
 position = Vector2(130, 1)
 texture = ExtResource("2_kraxk")
-
-[node name="Light" type="Sprite2D" parent="Lamp/Lamp2/Lamp2" unique_id=468499329]
-position = Vector2(0, 61)
-texture = ExtResource("3_te2qc")
 
 [node name="Doordarkness" type="TileMapLayer" parent="." unique_id=835384357]
 tile_map_data = PackedByteArray("AAACAAcAAAABAAEAAAACAAYAAAABAAEAAAACAAUAAAABAAEAAAABAAUAAAABAAEAAAABAAYAAAABAAEAAAABAAcAAAABAAEAAAA=")
@@ -5576,7 +5559,7 @@ enemies_to_defeat = [NodePath("../flyingSkull"), NodePath("../HorseSkull")]
 
 [node name="LevelDoor" parent="." unique_id=1467219365 instance=ExtResource("15_shrhc")]
 position = Vector2(49, 166)
-next_level_path = "uid://d2akljc6blx44"
+next_level_path = "uid://7mvr8r7w55ye"
 
 [node name="Monologueitem" parent="." unique_id=1771031096 node_paths=PackedStringArray("next_unlock") instance=ExtResource("16_10g0e")]
 position = Vector2(429, 176)
@@ -5588,3 +5571,6 @@ next_unlock = NodePath("../LevelDoor")
 
 [node name="HorseSkull" parent="." unique_id=1175610914 instance=ExtResource("13_pq4p1")]
 position = Vector2(510, 152)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=169604695]
+color = Color(0.5306232, 0.569329, 0.69231224, 1)
