@@ -1,6 +1,8 @@
 @icon ( "res://general/icons/attack_area.svg" )
 class_name AttackArea extends Area2D
 
+signal hit_connected
+
 @export var damage : int = 1
 var _activation_id : int = 0
 
@@ -14,6 +16,7 @@ func _ready() -> void:
 func _on_body_entered( body : Node2D ) -> void:
 	if body is DamageArea:
 		body.take_damage(self)
+		hit_connected.emit() # 2. EMIT IT HERE
 
 func activate( duration : float = 0.1 ) -> void:
 	_activation_id += 1

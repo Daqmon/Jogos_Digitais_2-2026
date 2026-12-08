@@ -8,6 +8,7 @@ class_name MainMenu extends Control
 @onready var start_button : Button = %StartButton
 @onready var settings_button : Button = %SettingsButton
 @onready var controls_button : Button = %ControlsButton
+@onready var quit_button : Button = %QuitButton
 @onready var settings_panel : SettingsPanel = %SettingsPanel
 @onready var controls_panel : ControlsPanel = %ControlsPanel
 @onready var hint_label : Label = %HintLabel
@@ -26,6 +27,7 @@ func _ready() -> void:
 	start_button.pressed.connect( _on_start_pressed )
 	settings_button.pressed.connect( _open_panel.bind( settings_panel, settings_button ) )
 	controls_button.pressed.connect( _open_panel.bind( controls_panel, controls_button ) )
+	quit_button.pressed.connect( _on_quit_pressed )
 	settings_panel.closed.connect( _on_panel_closed.bind( settings_button ) )
 	controls_panel.closed.connect( _on_panel_closed.bind( controls_button ) )
 	start_button.grab_focus()
@@ -47,11 +49,15 @@ func _on_start_pressed() -> void:
 	if _starting:
 		return
 	_starting = true
+	PlayerManager.reset_game()
 	var tween : Tween = create_tween()
 	tween.tween_property( fade, "color:a", 1.0, 0.4 )
 	if _music:
 		tween.parallel().tween_property( _music, "volume_db", -40.0, 0.4 )
 	tween.tween_callback( get_tree().change_scene_to_file.bind( first_level ) )
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
 
 func _open_panel( panel : Control, _opener : Button ) -> void:
 	main_buttons.hide()

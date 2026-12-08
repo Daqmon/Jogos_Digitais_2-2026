@@ -14,7 +14,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func start_dialogue(dialogue_data: Array[Dictionary]) -> void:
-	if is_active or dialogue_ui == null:
+	if is_active or dialogue_ui == null or dialogue_data.is_empty():
 		return 
 
 	current_lines = dialogue_data
@@ -30,9 +30,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_active:
 		return
 		
-	# Consume the pause button so the pause menu doesn't hear it
+	# Skip the entire dialogue with Pause / Esc (and consume it so the pause menu doesn't open)
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
+		_end_dialogue()
+		return
 		
 	if event.is_action_pressed("up"):
 		get_viewport().set_input_as_handled() 

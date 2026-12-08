@@ -1,16 +1,19 @@
 class_name PauseMenu extends CanvasLayer
 
 @export var enabled : bool = true # the Player turns it off when dead
+@export_file( "*.tscn" ) var first_level : String = "res://levels/level_01/level_01.tscn"
 
 @onready var menu_panel : PanelContainer = %MenuPanel
 @onready var resume_button : Button = %ResumeButton
 @onready var controls_button : Button = %ControlsButton
+@onready var restart_button : Button = %RestartButton
 @onready var controls_panel : ControlsPanel = %ControlsPanel
 
 func _ready() -> void:
 	hide()
 	resume_button.pressed.connect( resume )
 	controls_button.pressed.connect( _on_controls_pressed )
+	restart_button.pressed.connect( _on_restart_pressed )
 	controls_panel.closed.connect( _on_controls_closed )
 
 func _unhandled_input( event: InputEvent ) -> void:
@@ -49,6 +52,11 @@ func _exit_tree() -> void:
 	if get_tree():
 		get_tree().paused = false
 
+
+func _on_restart_pressed() -> void:
+	get_tree().paused = false
+	PlayerManager.reset_game()
+	get_tree().change_scene_to_file( first_level )
 
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = false 

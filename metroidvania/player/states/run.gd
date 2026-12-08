@@ -17,16 +17,14 @@ func handle_input( _event : InputEvent ) -> PlayerState:
 		return attack
 	elif _event.is_action_pressed( "jump" ):
 		return jump
-	if _event.is_action_pressed( "dash" ) and dash.can_dash():
+	elif _event.is_action_pressed( "dash" ) and dash.can_dash():
 		return dash
+		
 	return next_state
 	
 func process( _delta : float ) -> PlayerState:
 	if player.direction.x == 0:
 		return idle
-	# Using 0.5 instead of 0 may avoid some joystick related problems on controllers
-	elif player.direction.y > 0.5:
-		return crouch
 	return next_state
 	
 func physics_process( _delta : float ) -> PlayerState:

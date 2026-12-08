@@ -8,12 +8,14 @@ const BEAT_PERIOD_LOW : float = 0.6
 const FLASH : Color = Color( 3.0, 3.0, 3.0 )
 
 @onready var hearts_container : HBoxContainer = %HeartsContainer
+@onready var status_panel : PanelContainer = $Margin/TopLeft/StatusPanel
 @onready var skull_icon : TextureRect = %SkullIcon
 @onready var fx : Control = %Fx
 @onready var game_over : Control = %GameOver
 @onready var restart_prompt : Label = %RestartPrompt
 @onready var interact_prompt: Label = %InteractPrompt
-@onready var lives_label: Label = %LivesLabel
+@onready var objective_panel: PanelContainer = %ObjectivePanel
+@onready var objective_label: Label = %ObjectiveLabel
 
 var _health : Health
 var _hearts : Array[ TextureRect ] = []
@@ -21,11 +23,14 @@ var _displayed_health : int = -1
 var _low_health_tween : Tween
 var _beat_tween : Tween
 var _skull_tween : Tween
+var _objective_tween : Tween
+var _last_objective_text : String = ""
 
 func _ready() -> void:
 	game_over.visible = false
 	restart_prompt.visible = false
 	restart_prompt.text = "Pressione %s para tentar de novo" % _get_action_key_name( "attack" )
+	interact_prompt.text = "Segure %s para interagir" % _get_action_key_name( "up" )
 	skull_icon.pivot_offset = skull_icon.texture.get_size() / 2.0
 
 func bind_health( health : Health ) -> void:
@@ -73,9 +78,64 @@ func show_interact_prompt() -> void:
 func hide_interact_prompt() -> void:
 	interact_prompt.visible = false
 
-func _process(delta: float) -> void:
-	if lives_label:
-		lives_label.text = "x " + str(PlayerManager.current_lives)
+func set_objective( text : String, completed : bool = false ) -> void:
+	if not objective_panel or not objective_label:
+		return
+	if text.is_empty():
+		clear_objective()
+		return
+	var changed : bool = text != _last_objective_text or not objective_panel.visible
+	_last_objective_text = text
+	objective_panel.visible = true
+	objective_label.text = text
+	var target_color : Color = Color( 0.95, 0.82, 0.35, 1.0 ) if completed else Color( 0.91, 0.88, 0.8, 1.0 )
+	objective_label.add_theme_color_override( "font_color", target_color )
+	if changed:
+		if _objective_tween and _objective_tween.is_valid():
+			_objective_tween.kill()
+		objective_panel.modulate = Color( 1.6, 1.6, 1.6, 1.0 ) if completed else Color( 1.25, 1.25, 1.25, 1.0 )
+		_objective_tween = create_tween()
+		_objective_tween.tween_property( objective_panel, "modulate", Color.WHITE, 0.35 )
+
+func clear_objective() -> void:
+	if objective_panel:
+		objective_panel.visible = false
+	_last_objective_text = ""
+
+func play_health_upgrade_glow() -> void:
+	if status_panel:
+		var glow := create_tween()
+		glow.tween_property( status_panel, "modulate", Color( 1.85, 1.35, 2.0, 1.0 ), 0.12 )
+		glow.tween_property( status_panel, "modulate", Color( 1.2, 1.05, 1.3, 1.0 ), 0.2 )
+		glow.tween_property( status_panel, "modulate", Color( 1.75, 1.3, 1.9, 1.0 ), 0.14 )
+		glow.tween_property( status_panel, "modulate", Color.WHITE, 0.45 ).set_trans( Tween.TRANS_SINE ).set_ease( Tween.EASE_OUT )
+
+	# Wait a frame so the newly added heart has its final layout position
+	await get_tree().process_frame
+	if _hearts.is_empty():
+		return
+	var newest_heart : TextureRect = _hearts.back()
+	if not is_instance_valid( newest_heart ):
+		return
+	var origin : Vector2 = newest_heart.global_position + HEART_FULL.get_size() / 2.0
+	var colors : Array[Color] = [
+		Color( 0.8, 0.4, 1.0 ),
+		Color( 1.0, 0.5, 0.8 ),
+		Color( 1.0, 0.9, 0.45 ),
+		Color.WHITE,
+	]
+	for i in 12:
+		var spark := ColorRect.new()
+		var px := 3.0 if i % 3 == 0 else 2.0
+		spark.size = Vector2( px, px )
+		spark.color = colors[ i % colors.size() ]
+		spark.position = origin - spark.size / 2.0
+		fx.add_child( spark )
+		var target := spark.position + Vector2.from_angle( randf() * TAU ) * randf_range( 10.0, 26.0 )
+		var tween := create_tween().set_parallel()
+		tween.tween_property( spark, "position", target, 0.55 ).set_trans( Tween.TRANS_QUAD ).set_ease( Tween.EASE_OUT )
+		tween.tween_property( spark, "modulate:a", 0.0, 0.55 )
+		tween.chain().tween_callback( spark.queue_free )
 
 func _on_died() -> void:
 	game_over.modulate.a = 0.0
@@ -83,17 +143,9 @@ func _on_died() -> void:
 	var tween : Tween = create_tween()
 	tween.tween_property( game_over, "modulate:a", 1.0, 0.8 )
 	
-	# Grab the Title label (since it doesn't have a % in your screenshot)
 	var title_label = game_over.get_node("Center/VBox/Title")
-	
-	if PlayerManager.current_lives > 0:
-		title_label.text = "VOCÊ MORREU"
-		restart_prompt.text = "Pressione %s para tentar de novo" % _get_action_key_name("attack")
-	else:
-		title_label.text = "FIM DE JOGO"
-		restart_prompt.text = "Pressione %s para reiniciar o jogo" % _get_action_key_name("attack")
-		
-	show_restart_prompt()
+	title_label.text = "VOCÊ MORREU"
+	restart_prompt.text = "Pressione %s para tentar de novo" % _get_action_key_name("attack")
 
 # Adds/removes hearts so the container always has `amount` of them
 func _sync_heart_count( amount : int, intro : bool ) -> void:
@@ -215,8 +267,13 @@ func _update_low_health_warning( current : int, maximum : int ) -> void:
 	_low_health_tween.tween_property( hearts_container, "modulate", Color( 1.0, 0.45, 0.45 ), 0.3 )
 	_low_health_tween.tween_property( hearts_container, "modulate", Color.WHITE, 0.3 )
 
+const KEY_NAMES : Dictionary = {
+	"Escape": "ESC", "Space": "ESPAÇO", "Left": "←", "Right": "→", "Up": "↑", "Down": "↓",
+}
+
 func _get_action_key_name( action : StringName ) -> String:
 	for event in InputMap.action_get_events( action ):
 		if event is InputEventKey:
-			return event.as_text_physical_keycode()
+			var key_name : String = event.as_text_physical_keycode()
+			return KEY_NAMES.get( key_name, key_name )
 	return action

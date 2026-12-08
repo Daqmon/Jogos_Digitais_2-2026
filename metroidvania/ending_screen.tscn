@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dfb3gtk3fl3ky"]
 
 [ext_resource type="Script" uid="uid://dyadmluqvpe4i" path="res://ending_screen.gd" id="1_6ywx6"]
-[ext_resource type="FontFile" uid="uid://uuhjubagtb2b" path="res://EnkaDotMincho24.ttf" id="1_ua8nl"]
-[ext_resource type="FontFile" uid="uid://xomqh2myqnmw" path="res://DotGothic16-Regular.ttf" id="2_6ywx6"]
+[ext_resource type="FontFile" uid="uid://uuhjubagtb2b" path="res://fonts/EnkaDotMincho24.ttf" id="1_ua8nl"]
+[ext_resource type="FontFile" uid="uid://xomqh2myqnmw" path="res://fonts/DotGothic16-Regular.ttf" id="2_6ywx6"]
 
 [node name="EndingScreen" type="Control" unique_id=1251094051]
 layout_mode = 3

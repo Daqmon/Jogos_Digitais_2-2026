@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://xomqh2myqnmw"
-path="res://.godot/imported/DotGothic16-Regular.ttf-221b91067437f748d9c623c4eecc8781.fontdata"
+path="res://.godot/imported/DotGothic16-Regular.ttf-c75b265808b272d688d3f458275835cc.fontdata"
 
 [deps]
 
-source_file="res://DotGothic16-Regular.ttf"
-dest_files=["res://.godot/imported/DotGothic16-Regular.ttf-221b91067437f748d9c623c4eecc8781.fontdata"]
+source_file="res://fonts/DotGothic16-Regular.ttf"
+dest_files=["res://.godot/imported/DotGothic16-Regular.ttf-c75b265808b272d688d3f458275835cc.fontdata"]
 
 [params]
 

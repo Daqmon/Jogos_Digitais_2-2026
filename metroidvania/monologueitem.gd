@@ -15,6 +15,8 @@ extends Node2D
 
 @export var next_unlock: Node 
 var _next_interact_area: Area2D
+var has_interacted: bool = false
+var dialogue_completed: bool = false
 
 func _ready() -> void:
 	sprite.visible = false
@@ -39,6 +41,16 @@ func reveal() -> void:
 		interact_prompt.play("default")
 
 func interact() -> void:
+	if has_interacted:
+		return
+	has_interacted = true
+	
+	for child in get_children():
+		if child is Area2D:
+			child.set_deferred("monitorable", false)
+			child.set_deferred("monitoring", false)
+			break
+	
 	if interact_prompt:
 		interact_prompt.visible = false
 		
@@ -51,6 +63,7 @@ func interact() -> void:
 		
 	DialogueManager.start_dialogue(dialogue_data)
 	await DialogueManager.dialogue_finished
+	dialogue_completed = true
 	
 	# --- NEW ENDING BRANCH ---
 	if is_final_ending:
@@ -65,5 +78,8 @@ func interact() -> void:
 		_next_interact_area.set_deferred("monitoring", true)
 		if next_unlock.has_node("InteractPrompt"):
 			next_unlock.get_node("InteractPrompt").visible = true
+		var player = get_tree().get_first_node_in_group("player")
+		if player and player.get("hud"):
+			player.hud.set_objective("Caminho livre! Prossiga", true)
 			
 	queue_free()

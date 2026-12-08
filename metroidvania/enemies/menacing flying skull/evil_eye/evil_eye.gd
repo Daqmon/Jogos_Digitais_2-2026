@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-@export var speed := 110.0       
-@export var acceleration := 200.0 
+@export var speed := 140.0       
+@export var acceleration := 300.0 
 @export var hover_offset := 35.0  
 @export var max_health := 1
 @export var bounce_force := 400.0 

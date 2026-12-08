@@ -23,13 +23,7 @@ func exit() -> void:
 	
 func handle_input( _event : InputEvent ) -> PlayerState:
 	if can_restart and _event.is_action_pressed( "attack" ):
-		if PlayerManager.current_lives > 0:
-			# Still have lives, just reload the current room
-			player.get_tree().reload_current_scene()
-		else:
-			# Out of lives! Reset the tracker and send back to start
-			PlayerManager.reset_game()
-			player.get_tree().change_scene_to_file("res://levels/level_01/level_01.tscn")
+		player.get_tree().reload_current_scene()
 			
 	return next_state
 	

@@ -2697,7 +2697,7 @@ position = Vector2(1780, 97)
 [node name="ArenaLock" type="Node2D" parent="." unique_id=910453303 node_paths=PackedStringArray("locked_objects", "enemies_to_defeat")]
 script = ExtResource("10_kebgj")
 locked_objects = [NodePath("../Monologueitem")]
-enemies_to_defeat = [NodePath("../HorseSkull"), NodePath("../MenacingFlyingSkull2"), NodePath("../flyingSkull")]
+enemies_to_defeat = [NodePath("../Back decor/Crawl"), NodePath("../Back decor/Crawl2"), NodePath("../Back decor/flyingSkull"), NodePath("../Back decor/Crawl3"), NodePath("../MenacingFlyingSkull"), NodePath("../HorseSkull"), NodePath("../MenacingFlyingSkull2"), NodePath("../flyingSkull"), NodePath("../MenacingFlyingSkull3"), NodePath("../MenacingFlyingSkull4")]
 
 [node name="Monologueitem" parent="." unique_id=1771031096 instance=ExtResource("11_5xatu")]
 position = Vector2(2480, 172)

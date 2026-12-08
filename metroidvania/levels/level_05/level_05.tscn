@@ -5988,9 +5988,8 @@ color = Color(0.43341333, 0.3588347, 0.92358375, 1)
 z_index = 1
 position = Vector2(1568, 275)
 
-[node name="ArenaLock" type="Node2D" parent="." unique_id=2058745471 node_paths=PackedStringArray("locked_objects", "enemies_to_defeat")]
+[node name="ArenaLock" type="Node2D" parent="." unique_id=2058745471 node_paths=PackedStringArray("locked_objects", "required_dialogues")]
 script = ExtResource("22_paojs")
 locked_objects = [NodePath("../LevelDoor")]
-enemies_to_defeat = [NodePath("../Friendgirl")]
-
-[connection signal="dialogue_finished" from="Friendgirl" to="ArenaLock" method="_unlock_prompt"]
+required_dialogues = [NodePath("../Friendgirl")]
+locked_objective_text = "Fale com a colega"

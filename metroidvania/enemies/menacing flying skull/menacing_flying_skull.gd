@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
 @export var projectile_scene: PackedScene
-@export var max_health := 4
-@export var move_speed := 100.0
-@export var acceleration := 170.0
+@export var max_health := 5
+@export var move_speed := 105.0
+@export var acceleration := 220.0
 @export var preferred_distance := 200.0
-@export var attack_distance := 220.0
+@export var attack_distance := 280.0
 @export var distance_tolerance := 10.0
 @export var detection_range := 400.0
 @export var bob_height := 6.0
@@ -13,6 +13,9 @@ extends CharacterBody2D
 @export var min_ground_clearance := 80.0
 @export var max_ground_clearance := 120.0
 @export var contact_damage := 1
+@export var knockback_force := 60.0
+@export_range(0.0, 1.0) var burst_chance := 0.3
+@export var burst_delay := 0.28
 
 @onready var contact_area: AttackArea = $ContactArea
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
@@ -24,6 +27,7 @@ extends CharacterBody2D
 var player: Node2D
 var health: int
 var is_attacking := false
+var is_burst_attack := false
 var is_dead := false
 var time := 0.0
 var bob_nodes: Array = []
@@ -115,14 +119,15 @@ func _physics_process(delta: float) -> void:
 
 func _on_damage_taken(attack_area: AttackArea) -> void:
 	var knockback_dir := (global_position - attack_area.global_position).normalized()
-	take_damage(attack_area.damage, knockback_dir * 90.0)
+	take_damage(attack_area.damage, knockback_dir * knockback_force)
 
 func take_damage(amount: int = 1, knockback: Vector2 = Vector2.ZERO) -> void:
 	if is_dead:
 		return
 
 	health -= amount
-	velocity += knockback
+	if knockback != Vector2.ZERO:
+		velocity = knockback
 
 	# Quick white/red flash feedback (use Color(10, 10, 10) for bright white)
 	var tween := create_tween()
@@ -154,17 +159,52 @@ func _on_shoot_timer_timeout() -> void:
 		return
 	if global_position.distance_to(player.global_position) <= attack_distance:
 		is_attacking = true
+		is_burst_attack = randf() < burst_chance
+		if is_burst_attack:
+			# Brief magenta glow telegraph to warn of the rarer 2-shot burst
+			var tween := create_tween()
+			anim.modulate = Color(1.7, 0.7, 1.8)
+			tween.tween_property(anim, "modulate", Color.WHITE, 0.3)
 		anim.play("attack")
 
 func _on_animation_finished() -> void:
 	if anim.animation == "attack" and not is_dead:
 		shoot()
-		is_attacking = false
-		anim.play("idle")
+		if is_burst_attack:
+			is_burst_attack = false
+			_fire_burst_followup()
+		else:
+			is_attacking = false
+			anim.play("idle")
 	elif anim.animation == "death":
 		queue_free()
 
+func _fire_burst_followup() -> void:
+	await get_tree().create_timer(burst_delay, false).timeout
+	if is_dead or player == null:
+		return
+	shoot()
+	is_attacking = false
+	anim.play("idle")
+
+const SHOT_SOUND_PATH : String = "res://Sounds/eye_shot.wav"
+
+func _play_shot_sound() -> void:
+	var stream : AudioStream = load(SHOT_SOUND_PATH)
+	if stream == null:
+		return
+	var sfx : AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+	sfx.stream = stream
+	sfx.volume_db = -5.0
+	sfx.pitch_scale = randf_range(0.76, 0.86)
+	sfx.max_distance = 700.0
+	get_tree().current_scene.add_child(sfx)
+	sfx.global_position = muzzle.global_position
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()
+
 func shoot() -> void:
+	_play_shot_sound()
 	var p = projectile_scene.instantiate()
 	p.direction = (player.global_position - muzzle.global_position).normalized()
 	get_tree().current_scene.add_child(p)

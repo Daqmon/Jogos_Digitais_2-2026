@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://bdrxjbihkd3x7"]
 
-[ext_resource type="PackedScene" uid="uid://ct2kwnro52plf" path="res://ui/TutorialPrompt/TutorialPrompt.tscn" id="1_25oiv"]
 [ext_resource type="Texture2D" uid="uid://d3wj6rufbctg1" path="res://levels/level_01/background/GandalfHardcore Background layers_layerB 5.png" id="1_b3jm5"]
 [ext_resource type="Texture2D" uid="uid://bvefng65e83s2" path="res://levels/level_01/filler-set/whitespace.png" id="1_vsqtk"]
 [ext_resource type="Texture2D" uid="uid://cjyfhfyrfb4ed" path="res://levels/level_01/outside decor/sun.png" id="2_5dpqp"]
@@ -22,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://bywcjfqkusokc" path="res://levels/level_01/School/Tilesetv3.png" id="15_g7i00"]
 [ext_resource type="Texture2D" uid="uid://b84k0564gjgwb" path="res://levels/level_01/School/Wooden Floor tiles 32x32.png" id="16_g7i00"]
 [ext_resource type="PackedScene" uid="uid://btrk7dcqob0oa" path="res://levelDoor/LevelDoor.tscn" id="22_y3njl"]
+[ext_resource type="Script" uid="uid://87in32dqti13" path="res://ArenaLock.gd" id="23_arenalock"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ehlne"]
 texture = ExtResource("9_ehlne")
@@ -5975,8 +5975,13 @@ position = Vector2(2050, 224)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_y4yy2")
 
-[node name="TutorialPrompt" parent="." unique_id=1482723098 instance=ExtResource("1_25oiv")]
-
 [node name="LevelDoor" parent="." unique_id=1467219365 instance=ExtResource("22_y3njl")]
 position = Vector2(1821, 285)
 next_level_path = "uid://cxkjw1okuferk"
+
+[node name="ArenaLock" type="Node2D" parent="." unique_id=1982441701 node_paths=PackedStringArray("locked_objects", "required_dialogues")]
+script = ExtResource("23_arenalock")
+locked_objects = [NodePath("../LevelDoor")]
+required_dialogues = [NodePath("../Rival")]
+locked_objective_text = "Fale com o colega"
+unlocked_objective_text = "Entre na escola"

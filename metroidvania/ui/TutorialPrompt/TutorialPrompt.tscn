@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ct2kwnro52plf"]
 
 [ext_resource type="Script" uid="uid://2q1lb0ypllxd" path="res://ui/TutorialPrompt/tutorial_prompt.gd" id="1_g05hh"]
-[ext_resource type="FontFile" uid="uid://xomqh2myqnmw" path="res://DotGothic16-Regular.ttf" id="2_p1qa6"]
+[ext_resource type="FontFile" uid="uid://xomqh2myqnmw" path="res://fonts/DotGothic16-Regular.ttf" id="2_p1qa6"]
 
 [node name="TutorialPrompt" type="CanvasLayer" unique_id=1482723098]
 script = ExtResource("1_g05hh")

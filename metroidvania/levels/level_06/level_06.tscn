@@ -2157,10 +2157,11 @@ monologue_lines = Array[String](["Querendo ou não", "É o jeito mais rápido at
 position = Vector2(496, 240)
 next_level_path = "uid://7h4u7o43nbsm"
 
-[node name="ArenaLock" type="Node2D" parent="." unique_id=1889399775 node_paths=PackedStringArray("locked_objects", "enemies_to_defeat")]
+[node name="ArenaLock" type="Node2D" parent="." unique_id=1889399775 node_paths=PackedStringArray("locked_objects", "required_dialogues")]
 script = ExtResource("14_wgdac")
 locked_objects = [NodePath("../LevelDoor")]
-enemies_to_defeat = [NodePath("../Monologueitem")]
+required_dialogues = [NodePath("../Monologueitem")]
+locked_objective_text = "Investigue o local"
 
 [node name="DialogueUI" parent="." unique_id=1249055951 instance=ExtResource("15_nvexk")]
 

@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://uuhjubagtb2b"
-path="res://.godot/imported/EnkaDotMincho24.ttf-0c9b4a16465939d69a32749b0a814633.fontdata"
+path="res://.godot/imported/EnkaDotMincho24.ttf-9709a8b3c31425905e157ca54451626f.fontdata"
 
 [deps]
 
-source_file="res://EnkaDotMincho24.ttf"
-dest_files=["res://.godot/imported/EnkaDotMincho24.ttf-0c9b4a16465939d69a32749b0a814633.fontdata"]
+source_file="res://fonts/EnkaDotMincho24.ttf"
+dest_files=["res://.godot/imported/EnkaDotMincho24.ttf-9709a8b3c31425905e157ca54451626f.fontdata"]
 
 [params]
 

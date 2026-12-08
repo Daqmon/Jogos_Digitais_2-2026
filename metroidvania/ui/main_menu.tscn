@@ -787,10 +787,10 @@ text = "OUT!!!"
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 24.0
-offset_top = 104.0
+offset_top = 92.0
 offset_right = 254.0
-offset_bottom = 204.0
-theme_override_constants/separation = 6
+offset_bottom = 236.0
+theme_override_constants/separation = 5
 
 [node name="StartButton" type="Button" parent="MainButtons" unique_id=1296575361]
 unique_name_in_owner = true
@@ -809,6 +809,12 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "CONTROLES"
+
+[node name="QuitButton" type="Button" parent="MainButtons" unique_id=1549281702]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "SAIR DO JOGO"
 
 [node name="HintLabel" type="Label" parent="." unique_id=134455660]
 unique_name_in_owner = true

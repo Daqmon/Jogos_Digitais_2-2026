@@ -2,10 +2,10 @@ extends CharacterBody2D
 
 @export var projectile_scene: PackedScene
 @export var max_health := 3
-@export var move_speed := 80.0
-@export var acceleration := 170.0
+@export var move_speed := 105.0
+@export var acceleration := 260.0
 @export var preferred_distance := 180.0
-@export var attack_distance := 200.0
+@export var attack_distance := 260.0
 @export var distance_tolerance := 10.0
 @export var detection_range := 400.0
 @export var bob_height := 6.0
@@ -13,6 +13,7 @@ extends CharacterBody2D
 @export var min_ground_clearance := 80.0
 @export var max_ground_clearance := 120.0
 @export var contact_damage := 1
+@export var knockback_force := 120.0
 
 @onready var contact_area: AttackArea = $ContactArea
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
@@ -115,14 +116,15 @@ func _physics_process(delta: float) -> void:
 
 func _on_damage_taken(attack_area: AttackArea) -> void:
 	var knockback_dir := (global_position - attack_area.global_position).normalized()
-	take_damage(attack_area.damage, knockback_dir * 170.0)
+	take_damage(attack_area.damage, knockback_dir * knockback_force)
 
 func take_damage(amount: int = 1, knockback: Vector2 = Vector2.ZERO) -> void:
 	if is_dead:
 		return
 
 	health -= amount
-	velocity += knockback
+	if knockback != Vector2.ZERO:
+		velocity = knockback
 
 	# Quick white/red flash feedback (use Color(10, 10, 10) for bright white)
 	var tween := create_tween()

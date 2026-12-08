@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://dtu6aor7cgwce"]
 
-[ext_resource type="FontFile" uid="uid://dupqf1wyjjrlp" path="res://ui/fonts/PressStart2P-Regular.ttf" id="1_font"]
+[ext_resource type="FontFile" uid="uid://dupqf1wyjjrlp" path="res://fonts/PressStart2P-Regular.ttf" id="1_font"]
 
 [sub_resource type="StyleBoxFlat" id="btn_normal"]
 content_margin_left = 10.0

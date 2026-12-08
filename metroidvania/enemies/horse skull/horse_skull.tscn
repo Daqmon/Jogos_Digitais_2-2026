@@ -258,7 +258,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_g7i00"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yq3jq"]
-size = Vector2(62, 38)
+size = Vector2(82, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y4yy2"]
 size = Vector2(51, 41)
@@ -283,7 +283,7 @@ scale = Vector2(2.41, 2.41)
 shape = SubResource("CircleShape2D_g7i00")
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1524583462]
-position = Vector2(25, 15)
+position = Vector2(36, 15)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("6_cihm3")

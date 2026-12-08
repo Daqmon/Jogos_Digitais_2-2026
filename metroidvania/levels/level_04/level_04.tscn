@@ -2164,7 +2164,7 @@ next_level_path = "uid://dhlp613wuxsi7"
 [node name="ArenaLock" type="Node2D" parent="." unique_id=1147618788 node_paths=PackedStringArray("locked_objects", "enemies_to_defeat")]
 script = ExtResource("13_invy1")
 locked_objects = [NodePath("../LevelDoor")]
-enemies_to_defeat = [NodePath("../MenacingFlyingSkull")]
+enemies_to_defeat = [NodePath("../Mainground/Crawl"), NodePath("../flyingSkull"), NodePath("../MenacingFlyingSkull"), NodePath("../Crawl"), NodePath("../Crawl2"), NodePath("../Crawl3")]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1201191594]
 color = Color(0.5687655, 0.6432753, 0.7941406, 1)

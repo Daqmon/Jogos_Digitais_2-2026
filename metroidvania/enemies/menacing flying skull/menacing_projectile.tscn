@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cc0a1g3hqkxl4" path="res://enemies/menacing flying skull/evil_eye/evil_eye.tscn" id="2_3nwhv"]
 [ext_resource type="Script" uid="uid://dfxiyvst84wql" path="res://general/scripts/attack_area.gd" id="3_ujkqs"]
 [ext_resource type="Texture2D" uid="uid://bwe23yooyhei3" path="res://enemies/menacing flying skull/evil_eye/eye_rolls.png" id="3_y2ubt"]
+[ext_resource type="Script" uid="uid://dqqepvvj26hg" path="res://general/scripts/damage_area.gd" id="4_damage"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h02t8"]
 
@@ -73,6 +74,9 @@ size = Vector2(18, 18)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y4yy2"]
 size = Vector2(16, 17)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(24, 24)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1245319031]
 collision_layer = 0
 script = ExtResource("1_w3x6p")
@@ -106,3 +110,13 @@ metadata/_custom_type_script = "uid://dfxiyvst84wql"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1734489326]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_y4yy2")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1984312011]
+collision_layer = 256
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_damage")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1984312012]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_hurtbox")

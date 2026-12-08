@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dupqf1wyjjrlp"
-path="res://.godot/imported/PressStart2P-Regular.ttf-d18bea96a9db7760d2e68bbd0f47bac0.fontdata"
+uid="uid://ckq05hbcyw3hf"
+path="res://.godot/imported/monogram-extended.ttf-e0e58c8250668fc7aa960fcb469e5107.fontdata"
 
 [deps]
 
-source_file="res://ui/fonts/PressStart2P-Regular.ttf"
-dest_files=["res://.godot/imported/PressStart2P-Regular.ttf-d18bea96a9db7760d2e68bbd0f47bac0.fontdata"]
+source_file="res://fonts/monogram-extended.ttf"
+dest_files=["res://.godot/imported/monogram-extended.ttf-e0e58c8250668fc7aa960fcb469e5107.fontdata"]
 
 [params]
 

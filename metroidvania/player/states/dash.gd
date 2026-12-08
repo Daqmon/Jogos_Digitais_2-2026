@@ -77,7 +77,7 @@ func physics_process( delta : float ) -> PlayerState:
 		timer = 0.0
 	
 	if timer <= 0.0:
-		if attack_buffered:
+		if attack_buffered or attack.release_charged_pending:
 			return attack
 		return idle if player.is_on_floor() else fall
 		
