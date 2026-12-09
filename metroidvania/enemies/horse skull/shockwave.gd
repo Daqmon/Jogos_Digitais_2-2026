@@ -53,7 +53,18 @@ func _ready() -> void:
 
 func _physics_process( delta : float ) -> void:
 	_elapsed += delta
+	var from_pos : Vector2 = global_position
 	position.x += direction * speed * delta
+
+	# Dies against walls instead of travelling through them (layer 1 = level tiles).
+	var query := PhysicsRayQueryParameters2D.create(
+		from_pos + Vector2( 0.0, -7.0 ),
+		global_position + Vector2( direction * 11.0, -7.0 ),
+		1
+	)
+	if not get_world_2d().direct_space_state.intersect_ray( query ).is_empty():
+		queue_free()
+		return
 
 	var ratio : float = clampf( _elapsed / lifetime, 0.0, 1.0 )
 	if ratio > 0.65:
