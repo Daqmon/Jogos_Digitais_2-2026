@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var hover_offset := 35.0  
 @export var max_health := 1
 @export var bounce_force := 400.0 
-@export var recover_time := 0.5   
+@export var recover_time := 0.8   
 
 @onready var anim = $AnimatedSprite2D 
 @onready var attack_area = $AttackArea

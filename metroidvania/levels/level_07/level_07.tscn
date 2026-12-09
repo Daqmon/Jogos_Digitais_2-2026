@@ -2629,7 +2629,7 @@ position = Vector2(171, 157)
 position = Vector2(469, 160)
 
 [node name="flyingSkull" parent="Back decor" unique_id=289477857 instance=ExtResource("3_aif2b")]
-position = Vector2(240, 88)
+position = Vector2(180, 88)
 
 [node name="Crawl3" parent="Back decor" unique_id=1391482232 instance=ExtResource("2_eojwj")]
 position = Vector2(2139, 184)
@@ -2680,7 +2680,7 @@ scale = Vector2(19.75, 5.81)
 position = Vector2(1190, 105)
 
 [node name="HorseSkull" parent="." unique_id=1175610914 instance=ExtResource("9_vqiml")]
-position = Vector2(2418, 151)
+position = Vector2(2379, 151)
 
 [node name="MenacingFlyingSkull2" parent="." unique_id=845255949 instance=ExtResource("8_w2lv5")]
 position = Vector2(2515, 68)
